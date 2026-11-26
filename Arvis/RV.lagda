@@ -2379,6 +2379,7 @@ module Instructions where
       vrici = vrc
       }
 
+    -- TODO: .i jinvi le du'u la'o zoi. op1x1i+ .zoi. tolmapti... joi le du'u mapti fa lo da'i selcme be zoi zoi. op1x2i+ .zoi.
     open op1x1i+ A b r m sb-nibarda r₁ r₂ imm opf
 
     sb : Instruction A b r m
