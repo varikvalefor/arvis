@@ -38,5 +38,5 @@ ni'o la .varik. cu jinvi le du'u lo me'oi .module. cu jai filri'a lo nu ciksi lo
         d0 = {!!}
 
     crap = crap.main
-    
+
 .zoi.
