@@ -2371,7 +2371,10 @@ module Instructions where
     nibarda : ℕ
     nibarda = sb-nibarda
 
-    open op1x1i+ A b r m sb-nibarda r₁ r₂ imm {!!}
+    opf : ℕ → ℕ → A → Rucyca'a b r → Vec (𝔽 256) m → Skami b r m A
+    opf = {!!}
+
+    open op1x1i+ A b r m sb-nibarda r₁ r₂ imm opf
 
     sb : Instruction A b r m
     sb = op
