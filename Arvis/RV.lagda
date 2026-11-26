@@ -2374,7 +2374,7 @@ module Instructions where
     opf : ℕ → ℕ → A → Rucyca'a b r → Vec (𝔽 256) m → Skami b r m A
     opf imm *r₂ vrc rx mm = record {
       pc = {!!};
-      rucyca'a = {!!};
+      rucyca'a = rx;
       mem = {!!};
       vrici = vrc
       }
