@@ -2388,7 +2388,7 @@ module Instructions where
         ri = 𝕍.lookup ∘_ $ Rucyca'a.reg ∘ Skami.rucyca'a
 
         *r₁%256 : 𝔽 256
-        *r₁%256 = 𝔽.toℕ (ri sk r₁) mod _
+        *r₁%256 = ri sk r₁ ▹ 𝔽.toℕ ▹ _mod _
 
         judrid : (nez : _) → 𝔽 m
         judrid nez = f $ 𝔽.toℕ imm ℕ.+ 𝔽.toℕ (ri sk r₂)
