@@ -2376,7 +2376,7 @@ module Instructions where
       pc = {!!};
       rucyca'a = {!!};
       mem = {!!};
-      vrici = {!!}
+      vrici = vrc
       }
 
     open op1x1i+ A b r m sb-nibarda r₁ r₂ imm opf
