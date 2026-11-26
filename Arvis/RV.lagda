@@ -2372,7 +2372,12 @@ module Instructions where
     nibarda = sb-nibarda
 
     opf : ℕ → ℕ → A → Rucyca'a b r → Vec (𝔽 256) m → Skami b r m A
-    opf = {!!}
+    opf imm *r₂ vrc rx mm = record {
+      pc = {!!};
+      rucyca'a = {!!};
+      mem = {!!};
+      vrici = {!!}
+      }
 
     open op1x1i+ A b r m sb-nibarda r₁ r₂ imm opf
 
