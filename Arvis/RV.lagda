@@ -749,6 +749,7 @@ module Instructions where
                  (imm : 𝔽 $ i-size b r mx nibarda)
                  (opf : ℕ
                       → ℕ
+                      → ℕ
                       → A
                       → Rucyca'a b r
                       → Vec (𝔽 $ 2 ℕ.^ 8) mx
@@ -761,6 +762,9 @@ module Instructions where
       reg : Vec (𝔽 $ ℕ.suc b) r
       reg = Rucyca'a.reg $ Skami.rucyca'a sk
 
+      *r₁ : 𝔽 $ ℕ.suc b
+      *r₁ = 𝕍.lookup reg r₁
+
       *r₂ : 𝔽 $ ℕ.suc b
       *r₂ = 𝕍.lookup reg r₂
 
@@ -768,6 +772,7 @@ module Instructions where
       f = (record
             (opf
               (𝔽.toℕ imm)
+              (𝔽.toℕ *r₁)
               (𝔽.toℕ *r₂)
               (Skami.vrici sk)
               (Skami.rucyca'a sk)
@@ -2371,8 +2376,8 @@ module Instructions where
     nibarda : ℕ
     nibarda = sb-nibarda
 
-    opf : ℕ → ℕ → A → Rucyca'a b r → Vec (𝔽 256) m → Skami b r m A
-    opf imm *r₂ vrc rx mm = record {
+    opf : ℕ → ℕ → ℕ → A → Rucyca'a b r → Vec (𝔽 256) m → Skami b r m A
+    opf imm *r₁ *r₂ vrc rx mm = record {
       pc = {!!};
       rucyca'a = rx;
       mem = 𝕍.updateAt {!!} {!!} mm;
