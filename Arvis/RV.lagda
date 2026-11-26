@@ -2387,6 +2387,9 @@ module Instructions where
         ri : Skami b r m A → 𝔽 r → 𝔽 $ ℕ.suc b
         ri = 𝕍.lookup ∘_ $ Rucyca'a.reg ∘ Skami.rucyca'a
 
+        *r₁%256 : 𝔽 256
+        *r₁%256 = 𝔽.toℕ (ri sk r₁) mod _
+
       Dr : ((_≡_ on_ $ Rucyca'a.reg ∘ Skami.rucyca'a)
              sk
              sk')
@@ -2415,7 +2418,7 @@ module Instructions where
                         (𝔽.toℕ imm ℕ.+ 𝔽.toℕ (ri sk r₂)))))
                 → (_≡_
                      (𝕍.lookup (Skami.mem sk') f)
-                     (𝔽.toℕ (ri sk r₁) mod (2 ℕ.^ 8)))
+                     (*r₁%256))
       lur₂imm⁻¹ = {!!}
 
       vmpcs : VMPc-S {!!} sk sk'
