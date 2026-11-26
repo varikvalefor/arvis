@@ -2409,8 +2409,7 @@ module Instructions where
               → (_≡_
                    (𝕍.lookup
                      (Skami.mem sk')
-                     ((λ x → _mod_ x m {nez})
-                       (𝔽.toℕ imm ℕ.+ 𝔽.toℕ (ri sk r₂))))
+                     (judrid nez))
                    (𝔽.toℕ (ri sk r₁) mod (2 ℕ.^ 8)))
       lur₂imm = {!!}
 
