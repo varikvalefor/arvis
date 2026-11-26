@@ -2382,9 +2382,12 @@ module Instructions where
     opf imm *r₁ *r₂ pc vrc rx mm = record {
       pc = nibarda ℕ.+ pc ▹ _mod ℕ.suc b;
       rucyca'a = rx;
-      mem = 𝕍.updateAt (imm ℕ.+ *r₂ ▹ {!!}) (λ _ → *r₁ mod _) mm;
+      mem = 𝕍.updateAt (imm ℕ.+ *r₂ ▹ tb) (λ _ → *r₁ mod _) mm;
       vrici = vrc
       }
+      where
+      tb : ℕ → 𝔽 m
+      tb = {!!}
 
     open op1x1i+ A b r m sb-nibarda r₁ r₂ imm opf
 
