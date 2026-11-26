@@ -2441,7 +2441,7 @@ module Instructions where
                 → ¬_ $ f ≡ judrid nez
                 → (_≡_
                      (𝕍.lookup (Skami.mem sk') f)
-                     (*r₁%256))
+                     (𝕍.lookup (Skami.mem sk) f))
       lur₂imm⁻¹ = {!!}
 
       vmpcs : (nez : _) → VMPc-S 𝕃.[ judrid nez ] sk sk'
