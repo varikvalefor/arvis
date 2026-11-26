@@ -2380,7 +2380,7 @@ module Instructions where
     opf imm *r₁ *r₂ vrc rx mm = record {
       pc = {!!};
       rucyca'a = rx;
-      mem = 𝕍.updateAt {!!} {!!} mm;
+      mem = 𝕍.updateAt {!!} (λ _ → *r₁ mod _) mm;
       vrici = vrc
       }
 
