@@ -2378,7 +2378,14 @@ module Instructions where
     nibarda : ℕ
     nibarda = sb-nibarda
 
-    opf : ℕ → ℕ → ℕ → ℕ → A → Rucyca'a b r → Vec (𝔽 256) m → Skami b r m A
+    opf : ℕ
+        → ℕ
+        → ℕ
+        → ℕ
+        → A
+        → Rucyca'a b r
+        → Vec (𝔽 256) m
+        → Skami b r m A
     opf imm *r₁ *r₂ pc vrc rx mm = record {
       pc = nibarda ℕ.+ pc ▹ _mod ℕ.suc b;
       rucyca'a = rx;
