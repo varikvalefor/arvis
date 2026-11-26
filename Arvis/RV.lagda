@@ -750,6 +750,7 @@ module Instructions where
                  (opf : ℕ
                       → ℕ
                       → ℕ
+                      → ℕ
                       → A
                       → Rucyca'a b r
                       → Vec (𝔽 $ 2 ℕ.^ 8) mx
@@ -774,6 +775,7 @@ module Instructions where
               (𝔽.toℕ imm)
               (𝔽.toℕ *r₁)
               (𝔽.toℕ *r₂)
+              (𝔽.toℕ $ Skami.pc sk)
               (Skami.vrici sk)
               (Skami.rucyca'a sk)
               (Skami.mem sk))
@@ -2376,8 +2378,8 @@ module Instructions where
     nibarda : ℕ
     nibarda = sb-nibarda
 
-    opf : ℕ → ℕ → ℕ → A → Rucyca'a b r → Vec (𝔽 256) m → Skami b r m A
-    opf imm *r₁ *r₂ vrc rx mm = record {
+    opf : ℕ → ℕ → ℕ → ℕ → A → Rucyca'a b r → Vec (𝔽 256) m → Skami b r m A
+    opf imm *r₁ *r₂ pc vrc rx mm = record {
       pc = {!!};
       rucyca'a = rx;
       mem = 𝕍.updateAt {!!} (λ _ → *r₁ mod _) mm;
