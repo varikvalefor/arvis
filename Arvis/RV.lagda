@@ -2408,7 +2408,7 @@ module Instructions where
       lur₂imm : (nez : _)
               → (_≡_
                    (𝕍.lookup (Skami.mem sk') $ judrid nez)
-                   (*r₁%256))
+                   *r₁%256)
       lur₂imm = {!!}
 
       lur₂imm⁻¹ : (nez : _)
