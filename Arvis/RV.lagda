@@ -2438,7 +2438,7 @@ module Instructions where
 
       lur₂imm⁻¹ : (nez : _)
                 → (f : 𝔽 m)
-                → ¬_ $ _≡_ f (judrid nez)
+                → ¬_ $ f ≡ (judrid nez)
                 → (_≡_
                      (𝕍.lookup (Skami.mem sk') f)
                      (*r₁%256))
