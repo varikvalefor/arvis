@@ -2390,6 +2390,11 @@ module Instructions where
         *r₁%256 : 𝔽 256
         *r₁%256 = 𝔽.toℕ (ri sk r₁) mod _
 
+        judrid : (nez : _) → 𝔽 m
+        judrid nez = f $ 𝔽.toℕ imm ℕ.+ 𝔽.toℕ (ri sk r₂)
+          where
+          f = λ x → _mod_ x m {nez}
+
       Dr : ((_≡_ on_ $ Rucyca'a.reg ∘ Skami.rucyca'a)
              sk
              sk')
@@ -2414,8 +2419,7 @@ module Instructions where
                 → (¬_
                     (_≡_
                       f 
-                      ((λ x → _mod_ x m {nez})
-                        (𝔽.toℕ imm ℕ.+ 𝔽.toℕ (ri sk r₂)))))
+                      (judrid nez)))
                 → (_≡_
                      (𝕍.lookup (Skami.mem sk') f)
                      (*r₁%256))
