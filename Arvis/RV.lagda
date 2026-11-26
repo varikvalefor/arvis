@@ -2447,7 +2447,7 @@ module Instructions where
                      (*r₁%256))
       lur₂imm⁻¹ = {!!}
 
-      vmpcs : VMPc-S {!!} sk sk'
+      vmpcs : (nez : _) → VMPc-S 𝕃.[ judrid nez ] sk sk'
       vmpcs = {!!}
 
       pc-s : Pc-Selidne nibarda sk sk'
