@@ -2532,7 +2532,7 @@ module Instructions where
              {!!})
       Dm = {!!}
 
-      vmpcs : VMPc-S {!!} sk sk'
+      vmpcs : VMPc-S ({!!} 𝕃.∷ {!!} 𝕃.∷ {!!} 𝕃.∷ 𝕃.[ {!!} ]) sk sk'
       vmpcs = {!!}
 
       pc-s : Pc-Selidne nibarda sk sk'
