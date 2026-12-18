@@ -2415,7 +2415,7 @@ module Instructions where
         *r₁' : 𝔽 $ 2 ℕ.^ 8
         *r₁' = ri sk r₁ ▹ 𝔽.toℕ ▹ _mod _
 
-        judrid : (nez : _) → 𝔽 m
+        judrid : (nez : False $ m ≟ 0) → 𝔽 m
         judrid nez = f $ 𝔽.toℕ imm ℕ.+ 𝔽.toℕ (ri sk r₂)
           where
           f = λ x → _mod_ x m {nez}
