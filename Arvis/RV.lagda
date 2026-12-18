@@ -2444,6 +2444,9 @@ module Instructions where
                      (𝕍.lookup (Skami.mem sk) f))
       lur₂imm⁻¹ = {!!}
 
+      -- | TODO: .i xu cadga fa lo nu vimcu pe'a
+      -- .i la .varik. na jinvi le du'u na'e mapti fa lo su'o
+      -- skami co'e noi la'oi .RP2350. mupli tu'a ke'a
       vmpcs : (nez : _) → VMPc-S 𝕃.[ judrid nez ] sk sk'
       vmpcs = {!!}
 
