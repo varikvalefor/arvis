@@ -1250,8 +1250,7 @@ module Instructions where
             → ri sk' r₁ ≡ ri sk r₂
         or0 = {!!}
 
-        or⍨ : ri sk r₂ ≡ ri sk r₃
-            → ri sk' r₁ ≡ ri sk r₂
+        or⍨ : ri sk r₂ ≡ ri sk r₃ → ri sk' r₁ ≡ ri sk r₂
         or⍨ = {!!}
 
         or≥₁ : ri sk' r₁ 𝔽.≥ ri sk r₂
