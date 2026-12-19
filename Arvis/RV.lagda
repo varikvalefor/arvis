@@ -84,6 +84,7 @@
 \newunicodechar{ˢ}{\ensuremath{\mathnormal{^s}}}
 \newunicodechar{⊔}{\ensuremath{\mathnormal{\sqcup}}}
 \newunicodechar{⍨}{\ensuremath{\raisebox{-0.25ex}{\ddot\sim}}}
+\newunicodechar{𝔣}{\ensuremath{\mathnormal{\mathfrak f}}}
 
 \newcommand\Sym\AgdaSymbol
 \newcommand\D\AgdaDatatype
