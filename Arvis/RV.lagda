@@ -1801,6 +1801,10 @@ module Instructions where
     bext = op
 
     module Veritas {a} {A : Set a} (sk : Skami b r m A) where
+      private
+        ri : Skami b r m A → 𝔽 r → 𝔽 $ ℕ.suc b
+        ri = 𝕍.lookup ∘_ $ Rucyca'a.reg ∘ Skami.rucyca'a
+
       sk' : typeOf sk
       sk' = Instruction.f bext sk
 
@@ -1822,9 +1826,7 @@ module Instructions where
 
       *r₁'<2 : ((ℕ._< 2)
                   (𝔽.toℕ
-                    (𝕍.lookup
-                      (Rucyca'a.reg $ Skami.rucyca'a sk')
-                      r₁)))
+                    (ri sk' r₁)))
       *r₁'<2 with ℕ.suc b ℕ.≥? 2
       ... | no Nzm = {!!}
       ... | yes zm = _⊎_.[_,_]′ {!!} {!!} $ *r₁'≡0⊎1 zm
