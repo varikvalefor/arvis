@@ -1339,10 +1339,10 @@ module Instructions where
         rix = 𝔽.toℕ ∘ ri sk
         open ≡.≡-Reasoning
 
-      xor⍨ : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-           → ri sk r₂ ≡ ri sk r₃
-           → ri sk' r₁ ≡ 𝔽.zero
-      xor⍨ = {!!}
+      xor⍨₂ : ¬_ $ 𝔽.toℕ r₁ ≡ 0
+            → ri sk r₂ ≡ ri sk r₃
+            → ri sk' r₁ ≡ 𝔽.zero
+      xor⍨₂ = {!!}
 
       xor-nth : ¬_ $ 𝔽.toℕ r₁ ≡ 0
               → (i : ℕ)
