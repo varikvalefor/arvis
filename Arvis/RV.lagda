@@ -1282,37 +1282,37 @@ module Instructions where
 
 \begin{code}
   module xor {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
-    opf : ℕ → ℕ → ℕ
-    opf = {!!}
+    𝔣 : ℕ → ℕ → ℕ
+    𝔣 = {!!}
 
-    open op1x3 b r m {!!} r₁ r₂ r₃ (inj₂ opf)
+    open op1x3 b r m {!!} r₁ r₂ r₃ (inj₂ 𝔣)
 
     xor : ∀ {a} → {A : Set a} → Instruction A b r m
     xor = op
 
     module Veritas {a} {A : Set a} (sk : Skami b r m A) where
-      module opf where
-        xor∘xor : (m n : ℕ) → n ≡_ $ opf m $ opf m n
+      module 𝔣 where
+        xor∘xor : (m n : ℕ) → n ≡_ $ 𝔣 m $ 𝔣 m n
         xor∘xor = {!!}
 
-        xor⍨ : (m : ℕ) → 0 ≡ opf m m
+        xor⍨ : (m : ℕ) → 0 ≡ 𝔣 m m
         xor⍨ = {!!}
 
-        xor0 : (m : ℕ) → m ≡ opf m 0
+        xor0 : (m : ℕ) → m ≡ 𝔣 m 0
         xor0 = {!!}
 
-        xor-c : (m n : ℕ) → opf m n ≡ opf n m
+        xor-c : (m n : ℕ) → 𝔣 m n ≡ 𝔣 n m
         xor-c = {!!}
 
         xor-a : (m n o : ℕ)
               → (_≡_
-                  (opf m $ opf n o)
-                  (opf (opf m n) o))
+                  (𝔣 m $ 𝔣 n o)
+                  (𝔣 (𝔣 m n) o))
         xor-a = {!!}
 
         xor-nth : (m n i : ℕ)
                 → (_≡_
-                    (bitn (opf m n) i)
+                    (bitn (𝔣 m n) i)
                     (if (bitn m i ≡ᵇ bitn n i) (𝔽.# 0) $ 𝔽.# 1))
         xor-nth = {!!}
 
@@ -1328,10 +1328,10 @@ module Instructions where
            → ri sk' r₁ ≡ ri sk r₂
       xor0 N d = begin
         ri sk' r₁ ≡⟨ {!!} ⟩
-        opf (rix r₂) (rix r₃) mod _ ≡⟨ ≡.refl ⟩
-        _ ≡⟨ d ▹ cong (λ x → opf (rix r₂) (𝔽.toℕ x) mod _) ⟩
-        opf (rix r₂) 0 mod _ ≡⟨ ≡.refl ⟩
-        _ ≡⟨ opf.xor0 (rix r₂) ▹ ≡.sym ▹ cong (_mod _) ⟩
+        𝔣 (rix r₂) (rix r₃) mod _ ≡⟨ ≡.refl ⟩
+        _ ≡⟨ d ▹ cong (λ x → 𝔣 (rix r₂) (𝔽.toℕ x) mod _) ⟩
+        𝔣 (rix r₂) 0 mod _ ≡⟨ ≡.refl ⟩
+        _ ≡⟨ 𝔣.xor0 (rix r₂) ▹ ≡.sym ▹ cong (_mod _) ⟩
         rix r₂ mod _ ≡⟨ {!!} ⟩
         ri sk r₂ ∎
         where
@@ -1361,13 +1361,13 @@ module Instructions where
                  (RPc-Sd.dr'
                    (Veritas-S.rpcsd! sk N)
                    𝔽.zero))) ⟩
-        bitn (𝔽.toℕ $ opf *r₂ *r₃ mod ℕ.suc b) i ≡⟨ ≡.refl ⟩
-        bi (𝔽.toℕ $ opf *r₂ *r₃ mod ℕ.suc b) ≡⟨ ≡.refl ⟩
-        _ ≡⟨ DFP.toℕ-fromℕ< (ℕ.m%n<n (opf *r₂ *r₃) b) ▹ cong bi ⟩
-        bi (opf *r₂ *r₃ % ℕ.suc b) ≡⟨ {!!} ▹ cong bi ⟩
-        bi (opf *r₂ *r₃) ≡⟨ ≡.refl ⟩
-        bitn (opf *r₂ *r₃) i ≡⟨ ≡.refl ⟩
-        _ ≡⟨ opf.xor-nth *r₂ *r₃ i ⟩
+        bitn (𝔽.toℕ $ 𝔣 *r₂ *r₃ mod ℕ.suc b) i ≡⟨ ≡.refl ⟩
+        bi (𝔽.toℕ $ 𝔣 *r₂ *r₃ mod ℕ.suc b) ≡⟨ ≡.refl ⟩
+        _ ≡⟨ DFP.toℕ-fromℕ< (ℕ.m%n<n (𝔣 *r₂ *r₃) b) ▹ cong bi ⟩
+        bi (𝔣 *r₂ *r₃ % ℕ.suc b) ≡⟨ {!!} ▹ cong bi ⟩
+        bi (𝔣 *r₂ *r₃) ≡⟨ ≡.refl ⟩
+        bitn (𝔣 *r₂ *r₃) i ≡⟨ ≡.refl ⟩
+        _ ≡⟨ 𝔣.xor-nth *r₂ *r₃ i ⟩
         if B (𝔽.# 0) (𝔽.# 1) ∎
         where
         bi = _⍨ bitn i
