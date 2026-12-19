@@ -1343,7 +1343,8 @@ module Instructions where
         _ ≡⟨ d ▹ cong (λ x → 𝔣 (rix r₂) (𝔽.toℕ x) mod _) ⟩
         𝔣 (rix r₂) 0 mod _ ≡⟨ ≡.refl ⟩
         _ ≡⟨ 𝔣.xor0 (rix r₂) ▹ ≡.sym ▹ cong (_mod _) ⟩
-        rix r₂ mod _ ≡⟨ {!!} ⟩
+        rix r₂ mod _ ≡⟨ ≡.refl ⟩
+        𝔽.fromℕ< {rix r₂ % ℕ.suc b} _ ≡⟨ {!!} ⟩
         ri sk r₂ ∎
         where
         rix = 𝔽.toℕ ∘ ri sk
