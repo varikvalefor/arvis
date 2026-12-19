@@ -1830,6 +1830,12 @@ module Instructions where
       *r₁'<2 with ℕ.suc b ℕ.≥? 2
       ... | no Nzm = {!!}
       ... | yes zm = _⊎_.[_,_]′ {!!} {!!} $ *r₁'≡0⊎1 zm
+
+      bext-bitn : ℕ.suc b ℕ.≥ 2
+                → (_≡_
+                    (𝔽.toℕ (ri sk' r₁) mod _)
+                    (bitn (𝔽.toℕ $ ri sk r₂) $ 𝔽.toℕ $ ri sk r₃))
+      bext-bitn = {!!}
 \end{code}
 
 \begin{code}
