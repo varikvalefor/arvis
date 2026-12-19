@@ -1329,7 +1329,8 @@ module Instructions where
         ri sk' r₁ ≡⟨ {!!} ⟩
         opf (rix r₂) (rix r₃) mod _ ≡⟨ ≡.refl ⟩
         _ ≡⟨ d ▹ cong (λ x → opf (rix r₂) (𝔽.toℕ x) mod _) ⟩
-        opf (rix r₂) 0 mod _ ≡⟨ opf.xor0 (rix r₂) ▹ ≡.sym ▹ cong (_mod _) ⟩
+        opf (rix r₂) 0 mod _ ≡⟨ ≡.refl ⟩
+        _ ≡⟨ opf.xor0 (rix r₂) ▹ ≡.sym ▹ cong (_mod _) ⟩
         rix r₂ mod _ ≡⟨ {!!} ⟩
         ri sk r₂ ∎
         where
