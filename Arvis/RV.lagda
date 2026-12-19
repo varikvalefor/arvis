@@ -1327,6 +1327,7 @@ module Instructions where
            → ri sk' r₁ ≡ ri sk r₂
       xor0 = λ N d → begin
         ri sk' r₁ ≡⟨ {!!} ⟩
+        opf (𝔽.toℕ $ ri sk r₂) (𝔽.toℕ $ ri sk r₃) mod _ ≡⟨ {!!} ⟩
         ri sk r₂ ∎
         where
         open ≡.≡-Reasoning
