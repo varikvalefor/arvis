@@ -1329,6 +1329,7 @@ module Instructions where
       Vrc : (P₁ : ℕ → ℕ → Set)
           → (P₂ : ℕ → Set)
           → ((m n : ℕ) → P₁ m n → P₂ $ 𝔣 m n)
+          → (P₁ on 𝔽.toℕ ∘ ri sk) r₁ r₂
           → {!!} Function.∋ Set
           → P₂ $ 𝔽.toℕ $ ri sk' r₁
       Vrc = {!!}
