@@ -1324,6 +1324,15 @@ module Instructions where
         ri : Skami b r m A → 𝔽 r → 𝔽 $ ℕ.suc b
         ri = 𝕍.lookup ∘_ $ Rucyca'a.reg ∘ Skami.rucyca'a
 
+      -- | .i zu'edji tu'a lo su'u filri'a lo nu ciksi
+      -- fo lo zmadu be fi le ka ce'u cmalu
+      Vrc : (P₁ : ℕ → ℕ → Set)
+          → (P₂ : ℕ → Set)
+          → ((m n : ℕ) → P₁ m n → P₂ $ 𝔣 m n)
+          → {!!} Function.∋ Set
+          → P₂ $ 𝔽.toℕ $ ri sk' r₁
+      Vrc = {!!}
+
       xor0 : ¬_ $ 𝔽.toℕ r₁ ≡ 0
            → ri sk r₃ ≡ 𝔽.zero
            → ri sk' r₁ ≡ ri sk r₂
