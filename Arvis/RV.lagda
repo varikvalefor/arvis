@@ -40,6 +40,7 @@
 \newunicodechar{ℂ}{\ensuremath{\mathnormal{\mathbb{C}}}}
 \newunicodechar{𝔹}{\ensuremath{\mathnormal{\mathbb{B}}}}
 \newunicodechar{𝕍}{\ensuremath{\mathnormal{\mathbb{V}}}}
+\newunicodechar{ℤ}{\ensuremath{\mathnormal{\mathbb{Z}}}}
 \newunicodechar{ν}{\ensuremath{\mathnormal{\nu}}}
 \newunicodechar{μ}{\ensuremath{\mathnormal{\mu}}}
 \newunicodechar{◆}{\ensuremath{\mathnormal\blackdiamond}}
