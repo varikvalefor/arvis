@@ -1305,17 +1305,17 @@ module Instructions where
         xor⍨₂ : (m n : ℕ) → 𝔣 m n ≡ 𝔣 n m
         xor⍨₂ = {!!}
 
-        xor-a : (m n o : ℕ)
-              → (_≡_
-                  (𝔣 m $ 𝔣 n o)
-                  (𝔣 (𝔣 m n) o))
-        xor-a = {!!}
-
         xor-nth : (m n i : ℕ)
                 → (_≡_
                     (bitn (𝔣 m n) i)
                     (if (bitn m i ≡ᵇ bitn n i) (𝔽.# 0) $ 𝔽.# 1))
         xor-nth = {!!}
+
+        xor-a : (m n o : ℕ)
+              → (_≡_
+                  (𝔣 m $ 𝔣 n o)
+                  (𝔣 (𝔣 m n) o))
+        xor-a = {!!}
 
       sk' : Skami b r m A
       sk' = Instruction.f xor sk
