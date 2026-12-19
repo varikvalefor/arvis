@@ -1325,7 +1325,7 @@ module Instructions where
       xor0 : ¬_ $ 𝔽.toℕ r₁ ≡ 0
            → ri sk r₃ ≡ 𝔽.zero
            → ri sk' r₁ ≡ ri sk r₂
-      xor0 = λ N d → begin
+      xor0 N d = begin
         ri sk' r₁ ≡⟨ {!!} ⟩
         opf (𝔽.toℕ $ ri sk r₂) (𝔽.toℕ $ ri sk r₃) mod _ ≡⟨ {!!} ⟩
         opf (𝔽.toℕ $ ri sk r₂) 0 mod _ ≡⟨ {!!} ⟩
