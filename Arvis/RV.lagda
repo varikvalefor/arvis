@@ -1327,11 +1327,12 @@ module Instructions where
            → ri sk' r₁ ≡ ri sk r₂
       xor0 N d = begin
         ri sk' r₁ ≡⟨ {!!} ⟩
-        opf (𝔽.toℕ $ ri sk r₂) (𝔽.toℕ $ ri sk r₃) mod _ ≡⟨ {!!} ⟩
-        opf (𝔽.toℕ $ ri sk r₂) 0 mod _ ≡⟨ {!!} ⟩
-        𝔽.toℕ (ri sk r₂) mod _ ≡⟨ {!!} ⟩
+        opf (rix r₂) (rix r₃) mod _ ≡⟨ {!!} ⟩
+        opf (rix r₂) 0 mod _ ≡⟨ {!!} ⟩
+        rix r₂ mod _ ≡⟨ {!!} ⟩
         ri sk r₂ ∎
         where
+        rix = 𝔽.toℕ ∘ ri sk
         open ≡.≡-Reasoning
 
       xor⍨ : ¬_ $ 𝔽.toℕ r₁ ≡ 0
