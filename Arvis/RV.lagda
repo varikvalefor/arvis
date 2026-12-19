@@ -1325,7 +1325,11 @@ module Instructions where
       xor0 : ¬_ $ 𝔽.toℕ r₁ ≡ 0
            → ri sk r₃ ≡ 𝔽.zero
            → ri sk' r₁ ≡ ri sk r₂
-      xor0 = {!!}
+      xor0 = λ N d → begin
+        ri sk' r₁ ≡⟨ {!!} ⟩
+        ri sk r₂ ∎
+        where
+        open ≡.≡-Reasoning
 
       xor⍨ : ¬_ $ 𝔽.toℕ r₁ ≡ 0
            → ri sk r₂ ≡ ri sk r₃
