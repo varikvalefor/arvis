@@ -1327,7 +1327,8 @@ module Instructions where
            → ri sk' r₁ ≡ ri sk r₂
       xor0 N d = begin
         ri sk' r₁ ≡⟨ {!!} ⟩
-        opf (rix r₂) (rix r₃) mod _ ≡⟨ d ▹ cong (λ x → opf (rix r₂) (𝔽.toℕ x) mod _) ⟩
+        opf (rix r₂) (rix r₃) mod _ ≡⟨ ≡.refl ⟩
+        _ ≡⟨ d ▹ cong (λ x → opf (rix r₂) (𝔽.toℕ x) mod _) ⟩
         opf (rix r₂) 0 mod _ ≡⟨ {!!} ⟩
         rix r₂ mod _ ≡⟨ {!!} ⟩
         ri sk r₂ ∎
