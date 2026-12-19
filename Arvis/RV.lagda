@@ -1329,6 +1329,7 @@ module Instructions where
         ri sk' r₁ ≡⟨ {!!} ⟩
         opf (𝔽.toℕ $ ri sk r₂) (𝔽.toℕ $ ri sk r₃) mod _ ≡⟨ {!!} ⟩
         opf (𝔽.toℕ $ ri sk r₂) 0 mod _ ≡⟨ {!!} ⟩
+        𝔽.toℕ (ri sk r₂) mod _ ≡⟨ {!!} ⟩
         ri sk r₂ ∎
         where
         open ≡.≡-Reasoning
