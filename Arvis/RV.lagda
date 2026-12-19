@@ -1302,8 +1302,8 @@ module Instructions where
         xor0 : (m : ℕ) → m ≡ 𝔣 m 0
         xor0 = {!!}
 
-        xor-c : (m n : ℕ) → 𝔣 m n ≡ 𝔣 n m
-        xor-c = {!!}
+        xor⍨₂ : (m n : ℕ) → 𝔣 m n ≡ 𝔣 n m
+        xor⍨₂ = {!!}
 
         xor-a : (m n o : ℕ)
               → (_≡_
