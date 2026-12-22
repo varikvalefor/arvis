@@ -1319,7 +1319,7 @@ module Instructions where
           ℕ⊔𝔽₁ _ _ = toℕ-fromℕ< _ ▹ ≡.sym
 
           ℕ⊔𝔽₂ : (m n : ℕ) → n ≡ 𝔽.toℕ (Σ.proj₂ $ ℕ⊔𝔽 m n)
-          ℕ⊔𝔽₂ = {!!}
+          ℕ⊔𝔽₂ = λ _ _ → toℕ-fromℕ< _ ▹ ≡.sym
 
           xorB⍨ : (x z : 𝔽 2) → xorB x z ≡ xorB z x
           xorB⍨ _ _ = cong (λ b → if b 0 1) ≡≡≡
