@@ -1313,6 +1313,9 @@ module Instructions where
         module Sivni where
           open 𝔣_sivni
 
+          ℕ⊔𝔽₁ : (m n : ℕ) → m ≡ 𝔽.toℕ (Σ.proj₁ $ ℕ⊔𝔽 m n)
+          ℕ⊔𝔽₁ = {!!}
+
           xorB⍨ : (x z : 𝔽 2) → xorB x z ≡ xorB z x
           xorB⍨ _ _ = cong (λ b → if b 0 1) ≡≡≡
             where
