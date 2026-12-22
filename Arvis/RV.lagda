@@ -1299,7 +1299,7 @@ module Instructions where
         ith x = bitn (𝔽.toℕ m) (𝔽.toℕ x) , bitn (𝔽.toℕ o) (𝔽.toℕ x)
 
     𝔣 : ℕ → ℕ → ℕ
-    𝔣 m n = Σ.uncurry 𝔣' $ ℕ⊔𝔽 m n
+    𝔣 = Σ.uncurry 𝔣' ∘₂ ℕ⊔𝔽
       where
       open 𝔣_sivni
 
