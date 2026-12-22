@@ -1290,7 +1290,7 @@ module Instructions where
       𝔣-sdj 0 0 t ml = 0
       𝔣-sdj 0 1 t ml = {!!}
       𝔣-sdj 1 0 t ml = {!!}
-      𝔣-sdj 1 1 t ml = {!!}
+      𝔣-sdj 1 1 t ml = 0
       𝔣-sdj = {!!}
 
     open op1x3 b r m {!!} r₁ r₂ r₃ (inj₂ 𝔣)
