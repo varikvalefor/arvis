@@ -1368,11 +1368,17 @@ module Instructions where
         𝔣 (rix r₂) 0 mod _ ≡⟨ ≡.refl ⟩
         _ ≡⟨ 𝔣.xor0 (rix r₂) ▹ ≡.sym ▹ cong (_mod _) ⟩
         rix r₂ mod _ ≡⟨ ≡.refl ⟩
-        𝔽.fromℕ< {rix r₂ % ℕ.suc b} (ℕ.m%n<n (rix r₂) b) ≡⟨ {!!} ⟩
+        𝔽.fromℕ< {rix r₂ % ℕ.suc b} (ℕ.m%n<n (rix r₂) b) ≡⟨ ℕ-fromℕ<-≡ {!!} ⟩
         𝔽.fromℕ< {rix r₂} {!!} ≡⟨ {!!} ⟩
         ri sk r₂ ∎
         where
         rix = 𝔽.toℕ ∘ ri sk
+        ℕ-fromℕ<-≡ : {m n f : ℕ}
+                   → m ≡ n
+                   → {mln : n ℕ.< f}
+                   → {mlm : m ℕ.< f}
+                   → 𝔽.fromℕ< mln ≡ 𝔽.fromℕ< mlm
+        ℕ-fromℕ<-≡ = {!!}
         open ≡.≡-Reasoning
 
       xor⍨₂ : ¬_ $ 𝔽.toℕ r₁ ≡ 0
