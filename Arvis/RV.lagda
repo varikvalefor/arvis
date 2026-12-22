@@ -1287,7 +1287,7 @@ module Instructions where
       ℕ⊔𝔽 : (m n : ℕ)
           → let T = 𝔽 $ m ℕ.⊔ n ℕ.+ 1 in
             T × T
-      ℕ⊔𝔽 = {!!}
+      ℕ⊔𝔽 = λ m n → 𝔽.fromℕ< {m} {!!} , 𝔽.fromℕ< {n} {!!}
 
       xorB : 𝔽 2 → 𝔽 2 → ℕ
       xorB x z = if (x ≡ᵇ z) 0 1
