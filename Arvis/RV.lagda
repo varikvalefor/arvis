@@ -1288,7 +1288,10 @@ module Instructions where
       xorB x z = if (x ≡ᵇ z) 0 1
 
       𝔣' : {n : ℕ} → 𝔽 n → 𝔽 n → ℕ
-      𝔣' {n} m o = 𝕃.sum $ 𝕃.map (Σ.uncurry xorB ∘ {!!}) $ 𝕃.allFin $ log.f n 2
+      𝔣' {n} m o = 𝕃.sum $ 𝕃.map (Σ.uncurry xorB ∘ ith) $ 𝕃.allFin $ log.f n 2
+        where
+        ith : 𝔽 $ log.f 2 n → 𝔽 2 × 𝔽 2
+        ith = {!!}
 
     𝔣 : ℕ → ℕ → ℕ
     𝔣 m n = 𝔣_sivni.𝔣' {n = {!!}} {!!} {!!}
