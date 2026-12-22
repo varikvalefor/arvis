@@ -1298,7 +1298,9 @@ module Instructions where
         ith x = bitn (𝔽.toℕ m) (𝔽.toℕ x) , bitn (𝔽.toℕ o) (𝔽.toℕ x)
 
     𝔣 : ℕ → ℕ → ℕ
-    𝔣 m n = 𝔣_sivni.𝔣' {n = m ℕ.⊔ n ℕ.+ 1} (Σ.proj₁ $ 𝔣_sivni.ℕ⊔𝔽 m n) (Σ.proj₂ $ 𝔣_sivni.ℕ⊔𝔽 m n)
+    𝔣 m n = 𝔣' {n = m ℕ.⊔ n ℕ.+ 1} (Σ.proj₁ $ ℕ⊔𝔽 m n) (Σ.proj₂ $ ℕ⊔𝔽 m n)
+      where
+      open 𝔣_sivni
 
     open op1x3 b r m {!!} r₁ r₂ r₃ (inj₂ 𝔣)
 
