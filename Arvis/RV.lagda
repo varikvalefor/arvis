@@ -1291,7 +1291,7 @@ module Instructions where
       𝔣' {n} m o = 𝕃.sum $ 𝕃.map (Σ.uncurry xorB ∘ ith) $ 𝕃.allFin $ log.f n 2
         where
         ith : 𝔽 $ log.f 2 n → 𝔽 2 × 𝔽 2
-        ith = {!!}
+        ith = λ x → bitn (𝔽.toℕ m) (𝔽.toℕ x) , bitn (𝔽.toℕ o) (𝔽.toℕ x)
 
     𝔣 : ℕ → ℕ → ℕ
     𝔣 m n = 𝔣_sivni.𝔣' {n = {!!}} {!!} {!!}
