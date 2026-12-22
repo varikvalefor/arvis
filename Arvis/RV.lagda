@@ -1304,7 +1304,7 @@ module Instructions where
           open 𝔣_sivni
 
           xorB⍨ : (x z : 𝔽 2) → xorB x z ≡ xorB z x
-          xorB⍨ = λ x _ → cong (λ b → if b 0 1) ≡≡≡
+          xorB⍨ = λ _ _ → cong (λ b → if b 0 1) ≡≡≡
             where
             ≡≡≡ : ∀ {a} → {A : Set a}
                 → ⦃ _ : Eq A ⦄
