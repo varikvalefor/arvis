@@ -1300,6 +1300,12 @@ module Instructions where
 
     module Veritas {a} {A : Set a} (sk : Skami b r m A) where
       module 𝔣 where
+        module Sivni where
+          open 𝔣_sivni
+
+          xorB⍨ : (x z : 𝔽 2) → xorB x z ≡ xorB z x
+          xorB⍨ = {!!}
+
         xor∘xor : (m n : ℕ) → n ≡_ $ 𝔣 m $ 𝔣 m n
         xor∘xor = {!!}
 
