@@ -1291,7 +1291,7 @@ module Instructions where
       𝔣' {n} = λ m n → 𝕃.sum $ 𝕃.map (Σ.uncurry xorB ∘ {!!}) $ 𝕃.allFin {!!}
 
     𝔣 : ℕ → ℕ → ℕ
-    𝔣 = λ m n → 𝔣_sivni.𝔣' {!!} {!!}
+    𝔣 = λ m n → 𝔣_sivni.𝔣' {n = {!!}} {!!} {!!}
 
     open op1x3 b r m {!!} r₁ r₂ r₃ (inj₂ 𝔣)
 
