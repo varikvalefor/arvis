@@ -1289,7 +1289,7 @@ module Instructions where
             T × T
       ℕ⊔𝔽 m n = 𝔽.fromℕ< {m} {!!} , 𝔽.fromℕ< {n} mln
         where
-        mln = (ℕP.≤-trans {j = m ℕ.⊔ n} {!!} {!!})
+        mln = ℕP.≤-trans {j = m ℕ.⊔ n} {!!} {!!}
 
       xorB : 𝔽 2 → 𝔽 2 → ℕ
       xorB x z = if (x ≡ᵇ z) 0 1
