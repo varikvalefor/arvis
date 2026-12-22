@@ -230,7 +230,8 @@ open import Relation.Nullary.Decidable
     isYes≗does;
     dec-false;
     dec-true;
-    False
+    False;
+    isYes
   )
 open import Relation.Binary.PropositionalEquality
   as ≡
@@ -1329,8 +1330,8 @@ module Instructions where
                 → ⦃ _ : Eq A ⦄
                 → {x z : A}
                 → (_≡_
-                    (Relation.Nullary.Decidable.isYes $ x ≟ z)
-                    (Relation.Nullary.Decidable.isYes $ z ≟ x))
+                    (isYes $ x ≟ z)
+                    (isYes $ z ≟ x))
             ≡≡≡ = {!!}
 
           𝔣'⍨ : {n : ℕ} → (x z : 𝔽 n) → 𝔣' x z ≡ 𝔣' z x
