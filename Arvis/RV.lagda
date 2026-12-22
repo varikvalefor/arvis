@@ -1283,14 +1283,15 @@ module Instructions where
 
 \begin{code}
   module xor {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
-    𝔣 : ℕ → ℕ → ℕ
-    𝔣 = λ m n → 𝔣' {!!} {!!}
-      where
+    module 𝔣_sivni where
       𝔣' : {n : ℕ} → 𝔽 n → 𝔽 n → ℕ
       𝔣' {n} = λ m n → 𝕃.sum $ 𝕃.map (Σ.uncurry xorB) {!!}
         where
         xorB : 𝔽 2 → 𝔽 2 → ℕ
         xorB x z = if (x ≡ᵇ z) 0 1
+
+    𝔣 : ℕ → ℕ → ℕ
+    𝔣 = λ m n → 𝔣_sivni.𝔣' {!!} {!!}
 
     open op1x3 b r m {!!} r₁ r₂ r₃ (inj₂ 𝔣)
 
