@@ -1314,7 +1314,7 @@ module Instructions where
           open 𝔣_sivni
 
           ℕ⊔𝔽₁ : (m n : ℕ) → m ≡ 𝔽.toℕ (Σ.proj₁ $ ℕ⊔𝔽 m n)
-          ℕ⊔𝔽₁ = λ m _ → toℕ-fromℕ< _ ▹ ≡.sym
+          ℕ⊔𝔽₁ = λ _ _ → toℕ-fromℕ< _ ▹ ≡.sym
 
           ℕ⊔𝔽₂ : (m n : ℕ) → n ≡ 𝔽.toℕ (Σ.proj₂ $ ℕ⊔𝔽 m n)
           ℕ⊔𝔽₂ = {!!}
