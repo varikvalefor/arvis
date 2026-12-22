@@ -1316,6 +1316,9 @@ module Instructions where
           ℕ⊔𝔽₁ : (m n : ℕ) → m ≡ 𝔽.toℕ (Σ.proj₁ $ ℕ⊔𝔽 m n)
           ℕ⊔𝔽₁ = {!!}
 
+          ℕ⊔𝔽₂ : (m n : ℕ) → n ≡ 𝔽.toℕ (Σ.proj₂ $ ℕ⊔𝔽 m n)
+          ℕ⊔𝔽₂ = {!!}
+
           xorB⍨ : (x z : 𝔽 2) → xorB x z ≡ xorB z x
           xorB⍨ _ _ = cong (λ b → if b 0 1) ≡≡≡
             where
