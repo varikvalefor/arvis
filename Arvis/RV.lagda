@@ -1288,6 +1288,7 @@ module Instructions where
           → let T = 𝔽 $ m ℕ.⊔ n ℕ.+ 1 in
             T × T
       ℕ⊔𝔽 = {!!}
+
       xorB : 𝔽 2 → 𝔽 2 → ℕ
       xorB x z = if (x ≡ᵇ z) 0 1
 
