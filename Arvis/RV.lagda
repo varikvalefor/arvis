@@ -1306,6 +1306,9 @@ module Instructions where
           xorB⍨ : (x z : 𝔽 2) → xorB x z ≡ xorB z x
           xorB⍨ = {!!}
 
+          𝔣'⍨ : {n : ℕ} → (x z : 𝔽 n) → 𝔣' x z ≡ 𝔣' z x
+          𝔣'⍨ = {!!}
+
         xor∘xor : (m n : ℕ) → n ≡_ $ 𝔣 m $ 𝔣 m n
         xor∘xor = {!!}
 
