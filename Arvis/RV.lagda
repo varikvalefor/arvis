@@ -1286,7 +1286,7 @@ module Instructions where
     𝔣 : ℕ → ℕ → ℕ
     𝔣 = λ m n → 𝔣-sdj m n {!!} {!!}
       where
-      𝔣-sdj : (m n t : ℕ) → m ℕ.< 2 ℕ.^ n → ℕ
+      𝔣-sdj : (m n t : ℕ) → m ℕ.< 2 ℕ.^ t → ℕ
       𝔣-sdj = {!!}
 
     open op1x3 b r m {!!} r₁ r₂ r₃ (inj₂ 𝔣)
