@@ -1284,6 +1284,10 @@ module Instructions where
 \begin{code}
   module xor {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
     module 𝔣_sivni where
+      ℕ⊔𝔽 : (m n : ℕ)
+          → let T = 𝔽 $ m ℕ.⊔ n ℕ.+ 1 in
+            T × T
+      ℕ⊔𝔽 = {!!}
       xorB : 𝔽 2 → 𝔽 2 → ℕ
       xorB x z = if (x ≡ᵇ z) 0 1
 
@@ -1294,7 +1298,7 @@ module Instructions where
         ith x = bitn (𝔽.toℕ m) (𝔽.toℕ x) , bitn (𝔽.toℕ o) (𝔽.toℕ x)
 
     𝔣 : ℕ → ℕ → ℕ
-    𝔣 m n = 𝔣_sivni.𝔣' {n = m ℕ.⊔ n ℕ.+ 1} {!!} {!!}
+    𝔣 m n = 𝔣_sivni.𝔣' {n = m ℕ.⊔ n ℕ.+ 1} (Σ.proj₁ $ 𝔣_sivni.ℕ⊔𝔽 m n) (Σ.proj₂ $ 𝔣_sivni.ℕ⊔𝔽 m n)
 
     open op1x3 b r m {!!} r₁ r₂ r₃ (inj₂ 𝔣)
 
