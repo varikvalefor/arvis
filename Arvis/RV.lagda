@@ -1292,7 +1292,7 @@ module Instructions where
       ℕ⊔𝔽 m n = 𝔽.fromℕ< {m} mlm , 𝔽.fromℕ< {n} mln
         where
         mlm = ℕP.≤-trans {j = m ℕ.⊔ n} {!!} $ ℕP.≤-step ℕP.≤-refl
-        mln = ℕP.≤-trans {j = m ℕ.⊔ n} {!!} {!!}
+        mln = ℕP.≤-trans {j = m ℕ.⊔ n} {!!} $ ℕP.≤-step ℕP.≤-refl
 
       xorB : 𝔽 2 → 𝔽 2 → ℕ
       xorB x z = if (x ≡ᵇ z) 0 1
