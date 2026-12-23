@@ -82,6 +82,7 @@
 \newunicodechar{≗}{\ensuremath{\mathnormal{\circeq}}}
 \newunicodechar{⇒}{\ensuremath{\mathnormal{\Rightarrow}}}
 \newunicodechar{ˢ}{\ensuremath{\mathnormal{^s}}}
+\newunicodechar{ʸ}{\ensuremath{\mathnormal{^y}}}
 \newunicodechar{⊔}{\ensuremath{\mathnormal{\sqcup}}}
 \newunicodechar{⍨}{\ensuremath{\raisebox{-0.25ex}{\ddot\sim}}}
 \newunicodechar{𝔣}{\ensuremath{\mathnormal{\mathfrak f}}}
