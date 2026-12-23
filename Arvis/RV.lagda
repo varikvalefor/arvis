@@ -1291,7 +1291,7 @@ module Instructions where
             T × T
       ℕ⊔𝔽 m n = 𝔽.fromℕ< {m} mlm , 𝔽.fromℕ< {n} mln
         where
-        mlm = ℕP.≤-trans {j = _} {!!} $ ℕP.≤-step ℕP.≤-refl
+        mlm = {!!}
         mln = ℕP.≤-trans {j = m ℕ.⊔ n} {!!} $ ℕP.≤-step ℕP.≤-refl
 
       xorB : 𝔽 2 → 𝔽 2 → ℕ
