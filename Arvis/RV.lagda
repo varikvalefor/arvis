@@ -1400,7 +1400,7 @@ module Instructions where
                    → {mln : n ℕ.< f}
                    → {mlm : m ℕ.< f}
                    → 𝔽.fromℕ< mln ≡ 𝔽.fromℕ< mlm
-        ℕ-fromℕ<-≡ {m} {n} {f} d {mln} {mlm} = DFP.fromℕ<-cong n m {f} (≡.sym d) mln mlm
+        ℕ-fromℕ<-≡ {m} {n} {f} d {mln} {mlm} = DFP.fromℕ<-cong n _ {f} (≡.sym d) mln mlm
         open ≡.≡-Reasoning
 
       xor⍨₂ : ¬_ $ 𝔽.toℕ r₁ ≡ 0
