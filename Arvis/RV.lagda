@@ -1287,7 +1287,7 @@ module Instructions where
   module xor {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
     module 𝔣_sivni where
       ℕ⊔𝔽 : (m n : ℕ)
-          → let T = 𝔽 $ 1 ℕ.+ m ℕ.⊔ n in
+          → let T = 𝔽 $ 1 ℕ.+_ $ m ℕ.⊔ n in
             T × T
       ℕ⊔𝔽 m n = 𝔽.fromℕ< {m} mlm , 𝔽.fromℕ< {n} mln
         where
