@@ -1325,15 +1325,15 @@ module Instructions where
           ℕ⊔𝔽₂ _ _ = toℕ-fromℕ< _ ▹ ≡.sym
 
           xorB⍨ : (x z : 𝔽 2) → xorB x z ≡ xorB z x
-          xorB⍨ _ _ = cong (λ b → if b 0 1) ≡≡≡
+          xorB⍨ _ _ = cong (λ b → if b 0 1) ≡≡≡ʸ
             where
-            ≡≡≡ : ∀ {a} → {A : Set a}
-                → ⦃ _ : Eq A ⦄
-                → {x z : A}
-                → (_≡_
-                    (isYes $ x ≟ z)
-                    (isYes $ z ≟ x))
-            ≡≡≡ = {!!}
+            ≡≡≡ʸ : ∀ {a} → {A : Set a}
+                 → ⦃ _ : Eq A ⦄
+                 → {x z : A}
+                 → (_≡_
+                     (isYes $ x ≟ z)
+                     (isYes $ z ≟ x))
+            ≡≡≡ʸ = {!!}
 
           𝔣'⍨ : {n : ℕ} → (x z : 𝔽 n) → 𝔣' x z ≡ 𝔣' z x
           𝔣'⍨ = {!!}
