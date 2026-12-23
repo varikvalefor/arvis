@@ -150,6 +150,7 @@ open import Function
     typeOf;
     _on_;
     _∘₂_;
+    _∋_;
     _ˢ_;
     _∘_;
     _$_
@@ -311,11 +312,11 @@ module ℕ→ℤ (n : ℕ) where
   f = {!!}
 
   module Veritas where
-    x+ : Set Function.∋ {!!}
+    x+ : Set ∋ {!!}
        → f ≡ ℤ.pos n
     x+ = {!!}
 
-    x- : Set Function.∋ {!!}
+    x- : Set ∋ {!!}
        → f ≡ ℤ.negsuc {!!}
     x- = {!!}
 
@@ -851,7 +852,7 @@ module Instructions where
 
       drx' : ¬_ $ 𝔽.toℕ r₁ ≡ 0
            → (r₄ : 𝔽 r)
-           → Set Function.∋ {!!}
+           → Set ∋ {!!}
            → let rx = Rucyca'a.reg ∘ Skami.rucyca'a in
              ((_≡_ on ((𝕍.lookup ⍨) r₄ ∘ rx))
                sk
@@ -969,7 +970,7 @@ module Instructions where
 \end{code}
 
 \begin{code}
-  module bne {b r m : ℕ} (_ : Set Function.∋ {!!}) where
+  module bne {b r m : ℕ} (_ : Set ∋ {!!}) where
     nibarda : ℕ
     nibarda = {!!}
 
@@ -992,7 +993,7 @@ module Instructions where
 
 \begin{code}
   bnez : {b r m : ℕ}
-      → Set Function.∋ {!!}
+      → Set ∋ {!!}
        → ∀ {a} → {A : Set a}
        → Instruction A b r m
   bnez = {!!}
@@ -1374,7 +1375,7 @@ module Instructions where
           → (P₂ : ℕ → Set)
           → ((m n : ℕ) → P₁ m n → P₂ $ 𝔣 m n)
           → (P₁ on 𝔽.toℕ ∘ ri sk) r₁ r₂
-          → {!!} Function.∋ Set
+          → {!!} ∋ Set
           → P₂ $ 𝔽.toℕ $ ri sk' r₁
       Vrc = {!!}
 
