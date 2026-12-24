@@ -305,6 +305,8 @@ module log (b n : ℕ) where
 
     zm : n ℕ.≥_ $ b ℕ.^ f
     zm = {!!}
+
+log = log.f
 \end{code}
 
 \begin{code}
@@ -1299,9 +1301,9 @@ module Instructions where
       xorB x z = if (x ≡ᵇ z) 0 1
 
       𝔣' : {n : ℕ} → 𝔽 n → 𝔽 n → ℕ
-      𝔣' {n} m o = 𝕃.sum $ 𝕃.map (Σ.uncurry xorB ∘ ith) $ 𝕃.allFin $ log.f n 2
+      𝔣' {n} m o = 𝕃.sum $ 𝕃.map (Σ.uncurry xorB ∘ ith) $ 𝕃.allFin $ log n 2
         where
-        ith : 𝔽 $ log.f n 2 → 𝔽 2 × 𝔽 2
+        ith : 𝔽 $ log n 2 → 𝔽 2 × 𝔽 2
         ith x = bitn (𝔽.toℕ m) (𝔽.toℕ x) , bitn (𝔽.toℕ o) (𝔽.toℕ x)
 
     𝔣 : ℕ → ℕ → ℕ
