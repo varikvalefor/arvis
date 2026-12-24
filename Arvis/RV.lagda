@@ -300,7 +300,7 @@ module log (b n : ℕ) where
   f = {!!}
 
   module Veritas where
-    ml : n ℕ.≤_ $ b ℕ.^_ $ f ℕ.+ 1
+    ml : n ℕ.≤_ $ b ℕ.^_ $ 1 ℕ.+ f
     ml = {!!}
 
     zm : n ℕ.≥_ $ b ℕ.^ f
