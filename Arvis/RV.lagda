@@ -2622,7 +2622,7 @@ module Instructions where
       Dm = {!!}
 
       vmpcs : let f = λ n → {!!} ℕ.+ n ▹ λ n → _mod_ n m {{!!}} in
-              VMPc-S (f 0 𝕃.∷ f 1 𝕃.∷ f 2 𝕃.∷ 𝕃.[ f 3 ]) sk sk'
+              VMPc-S (𝕃.map f $ 𝕃.upTo 3) sk sk'
       vmpcs = {!!}
 
       pc-s : Pc-Selidne nibarda sk sk'
