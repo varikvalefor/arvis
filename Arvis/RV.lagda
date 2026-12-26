@@ -287,25 +287,11 @@ module Instructions where
 \end{code}
 
 \begin{code}
-  module bne {b r m : ℕ} (_ : Set ∋ {!!}) where
-    nibarda : ℕ
-    nibarda = {!!}
-
-    bne : ∀ {a} → {A : Set a} → Instruction A b r m
-    bne = record {
-      nibarda = nibarda;
-      f = {!!}
-      }
-
-    module Veritas {a} {A : Set a} (sk : Skami b r m A) where
-      b32→4 : ℕ.suc b ≡ 32 → nibarda ≡ 4
-      b32→4 = {!!}
-
-      pc-⊎ : let pcx = Skami.pc $ Instruction.f bne sk in
-             (_⊎_
-               (pcx ≡ {!!})
-               (pcx ≡ (𝔽.toℕ (Skami.pc sk) ℕ.+ {!!}) mod _))
-      pc-⊎ = {!!}
+  bne : {b r m : ℕ}
+      → (_ : Set ∋ _)
+      → ∀ {a} → {A : Set a}
+      → Instruction A b r m
+  bne = Arvis.RV.BXX.bne.bne
 \end{code}
 
 \begin{code}
