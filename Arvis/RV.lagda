@@ -255,6 +255,7 @@ import Arvis.RV.Vrici
     module Instructions
   )
 import Arvis.RV.Jalr
+import Arvis.RV.BXX
 \end{code}
 
 \begin{code}
@@ -277,45 +278,12 @@ module Instructions where
 \end{code}
 
 \begin{code}
-  private
-    beq-nibarda : ℕ
-    beq-nibarda = {!!}
-
-  module beq {b r m : ℕ}
-             (r₁ r₂ : 𝔽 r)
-             (imm : 𝔽 $ i-size b r m beq-nibarda) where
-    nibarda : ℕ
-    nibarda = beq-nibarda
-
-    module f {a} {A : Set a} (sk : Skami b r m A) where
-      pc+nb : 𝔽 $ ℕ.suc b
-      pc+nb = (𝔽.toℕ (Skami.pc sk) ℕ.+ nibarda) mod _
-
-      mop : 𝔽 $ ℕ.suc b
-          → 𝔽 $ i-size b r m beq-nibarda
-          → 𝔽 $ ℕ.suc b
-      mop = {!!}
-
-      f : Skami b r m A
-      f = record sk {pc = if (ri r₁ ≡ᵇ ri r₂) (mop (Skami.pc sk) imm) pc+nb}
-        where
-        ri = 𝔽.toℕ ∘_ $ 𝕍.lookup $ Rucyca'a.reg $ Skami.rucyca'a sk
-
-    beq : ∀ {a} → {A : Set a} → Instruction A b r m
-    beq = record {
-      nibarda = nibarda;
-      f = f.f
-      }
-
-    module Veritas {a} {A : Set a} (sk : Skami b r m A) where
-      b32→4 : ℕ.suc b ≡ 32 → nibarda ≡ 4
-      b32→4 = {!!}
-
-      pc-⊎ : let pcx = Skami.pc $ Instruction.f beq sk in
-             (_⊎_
-               (pcx ≡ f.mop sk (Skami.pc sk) imm)
-               (pcx ≡ (𝔽.toℕ (Skami.pc sk) ℕ.+ nibarda) mod _))
-      pc-⊎ = {!!}
+  beq : {b r m : ℕ}
+      → (r₁ r₂ : 𝔽 r)
+      → (imm : 𝔽 _)
+      → ∀ {a} → {A : Set a}
+      → Instruction A b r m
+  beq = Arvis.RV.BXX.beq.beq
 \end{code}
 
 \begin{code}
