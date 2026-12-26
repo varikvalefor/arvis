@@ -256,6 +256,7 @@ import Arvis.RV.Vrici
   )
 import Arvis.RV.Jalr
 import Arvis.RV.BXX
+import Arvis.RV.Add
 \end{code}
 
 \begin{code}
@@ -303,77 +304,11 @@ module Instructions where
 \end{code}
 
 \begin{code}
-  module add {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
-    opf : (_ _ : 𝔽 $ ℕ.suc b) → 𝔽 $ ℕ.suc b
-    opf x z = (𝔽.toℕ x ℕ.+ 𝔽.toℕ z) mod _
-
-    nibarda : ℕ
-    nibarda = {!!}
-
-    open op1x3 b r m nibarda r₁ r₂ r₃ (inj₁ opf)
-
-    add : ∀ {a} → {A : Set a} → Instruction A b r m
-    add = op
-
-    module Veritas {a} {A : Set a} (sk : Skami b r m A) where
-      open f sk
-
-      b32→4 : ℕ.suc b ≡ 32 → nibarda ≡ 4
-      b32→4 = {!!}
-
-      sk' : typeOf sk
-      sk' = Instruction.f add sk
-
-      dun⁻¹ : (r₄ : 𝔽 r)
-            → ¬_ $ r₄ ≡ r₁
-            → let reg = Rucyca'a.reg ∘ Skami.rucyca'a in
-              ((_≡_ on (λ x → 𝕍.lookup (reg x) r₄))
-                sk'
-                sk)
-      dun⁻¹ r₄ N = begin
-        𝕍.lookup (Rucyca'a.reg rc') r₄ ≡⟨ ≡.refl ⟩
-        𝕍.lookup rx' r₄ ≡⟨ ≡.refl ⟩
-        _ ≡⟨ 𝕍P.lookup∘updateAt′ _ _ N rx ⟩
-        𝕍.lookup rx r₄ ∎
-        where
-        open ≡.≡-Reasoning
-
-      dun : let rx = Rucyca'a.reg ∘ Skami.rucyca'a in
-            ¬_ $ 𝔽.toℕ r₁ ≡ 0
-          → (let ri = 𝔽.toℕ ∘ 𝕍.lookup (rx sk) in
-             _≡_
-              (𝔽.toℕ $ 𝕍.lookup (rx sk') r₁)
-              ((_% ℕ.suc b)
-                (ℕ._+_
-                  (ri r₂)
-                  (ri r₃))))
-      dun N = begin
-        𝔽.toℕ (𝕍.lookup rx' r₁)
-          ≡⟨ N0-d-s _ _ _ _ ≡.refl N ▹ cong 𝔽.toℕ ⟩
-        𝔽.toℕ (opf *r₂ *r₃)
-          ≡⟨ ≡.refl ⟩
-        𝔽.toℕ ((fℕ r₂ ℕ.+ fℕ r₃) mod ℕ.suc b)
-          ≡⟨ toℕ-fromℕ< _ ⟩
-        (fℕ r₂ ℕ.+ fℕ r₃) % ℕ.suc b ∎
-        where
-        *r₁ = 𝕍.lookup rx r₁
-        fℕ = 𝔽.toℕ ∘ 𝕍.lookup rx
-        open ≡.≡-Reasoning
-
-      rpcs : RPc-S 𝕃.[ r₁ ] sk sk'
-      rpcs = Veritas-S.rpcs sk
-
-      rpcsd : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-            → let ra = Rucyca'a.reg ∘ Skami.rucyca'a in
-              let L = 𝔽.toℕ ∘_ $ 𝕍.lookup $ ra sk in
-              let s = (L r₂ ℕ.+ L r₃) mod ℕ.suc b in
-              RPc-Sd 𝕃.[ r₁ , s ] sk sk'
-      rpcsd = Veritas-S.rpcsd! sk
-
-      rpcsd0 : 𝔽.toℕ r₁ ≡ 0 → RPc-Sd 𝕃.[] sk sk'
-      rpcsd0 = Veritas-S.rpcsd0 sk
-
-  add = add.add
+  add : {b r m : ℕ}
+      → (r₁ r₂ r₃ : 𝔽 r)
+      → ∀ {a} → {A : Set a}
+      → Instruction A b r m
+  add = Arvis.RV.Add.add.add
 \end{code}
 
 \begin{code}
@@ -932,7 +867,7 @@ module Instructions where
       ad = add r₁ r₂ (𝔽0 r₁)
 
     module Veritas {a} {A : Set a} (sk : Skami b r mx A) where
-      open add {b} {m = mx} r₁ r₂ (𝔽0 r₁)
+      open Arvis.RV.Add.add {b} {m = mx} r₁ r₂ (𝔽0 r₁)
       open op1x3 b r mx nibarda r₁ r₂ (𝔽0 r₁) (inj₁ opf)
       open f sk
 
@@ -941,7 +876,7 @@ module Instructions where
 
       drpc : RPc-S 𝕃.[ r₁ ] sk sk'
       drpc = record {
-        dr = λ j N → add.Veritas.dun⁻¹ r₁ r₂ (𝔽0 r₁) sk j $ N 𝔽.zero;
+        dr = λ j N → Arvis.RV.Add.add.Veritas.dun⁻¹ r₁ r₂ (𝔽0 r₁) sk j $ N 𝔽.zero;
         dv = ≡.refl;
         dm = ≡.refl
         }
