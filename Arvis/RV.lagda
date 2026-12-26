@@ -254,144 +254,26 @@ import Arvis.RV.Vrici
   using (
     module Instructions
   )
+import Arvis.RV.Jalr
 \end{code}
 
 \begin{code}
 module Instructions where
   open Arvis.RV.Vrici.Instructions
 
-  module jalr {b r m : ℕ} (r₁ r₂ : 𝔽 r) where
-    nibarda : ℕ
-    nibarda = {!!}
-
-    module f {a} {A : Set a} (sk : Skami b r m A) where
-
-      rx : Vec (𝔽 $ ℕ.suc b) r
-      rx = Rucyca'a.reg $ Skami.rucyca'a sk
-
-      *r₂ : 𝔽 $ ℕ.suc b
-      *r₂ = 𝕍.lookup rx r₂
-
-      pc+nb : 𝔽 $ ℕ.suc b
-      pc+nb = (𝔽.toℕ (Skami.pc sk) ℕ.+ nibarda) mod _
-
-      *r₁' : 𝔽 $ ℕ.suc b
-      *r₁' = if (𝔽.toℕ r₁ ≡ᵇ 0) (𝕍.lookup rx r₁) pc+nb
-
-      rx' : typeOf rx
-      rx' = 𝕍.updateAt r₁ (λ _ → *r₁') rx
-
-      x0 : (ml : 0 ℕ.< r) → 𝔽.zero ≡ 𝕍.lookup rx' (𝔽.fromℕ< ml)
-      x0 ml = x0-vrici r₁ pc+nb rx rx' ≡.refl ml x0'
-        where
-        x0' = Rucyca'a.x0 (Skami.rucyca'a sk) ml
-
-      rc' : Rucyca'a b r
-      rc' = record (Skami.rucyca'a sk) {reg = rx'; x0 = x0}
-
-      f : Skami b r m A
-      f = record sk {pc = *r₂; rucyca'a = rc'}
-
-    jalr : ∀ {a} → {A : Set a} → Instruction A b r m
-    jalr = record {
-      nibarda = nibarda;
-      f = f.f
-      }
-
-    module Veritas {a} {A : Set a} (sk : Skami b r m A) where
-      open f sk
-
-      sk' : Skami b r m A
-      sk' = Instruction.f jalr sk
-
-      dpc : (_≡_
-              (𝕍.lookup rx r₂)
-              (Skami.pc sk'))
-      dpc = _≡_.refl
-
-      drx : (r₄ : 𝔽 r)
-          → ¬_ $ r₄ ≡ r₁
-          → let rx = Rucyca'a.reg ∘ Skami.rucyca'a in
-            ((_≡_ on (λ s → 𝕍.lookup (rx s) r₄))
-              sk
-              sk')
-      drx _ N = 𝕍P.lookup∘updateAt′ _ _ N _ ▹ ≡.sym
-
-      drx' : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-           → (r₄ : 𝔽 r)
-           → Set ∋ {!!}
-           → let rx = Rucyca'a.reg ∘ Skami.rucyca'a in
-             ((_≡_ on ((𝕍.lookup ⍨) r₄ ∘ rx))
-               sk
-               sk')
-           → ¬_ $ r₄ ≡ r₁
-      drx' = {!!}
-
-      0-dro : 𝔽.toℕ r₁ ≡ 0
-            →((_≡_ on_ $ Rucyca'a.reg ∘ Skami.rucyca'a)
-               sk
-               sk')
-      0-dro = 0-dro-s r₁ pc+nb (rvra sk) _ ≡.refl
-        where
-        rvra = Rucyca'a.reg ∘ Skami.rucyca'a
-
-      rpcs : RPc-S 𝕃.[ r₁ ] sk f
-      rpcs = record {
-        dr = λ j N → drx j (N 𝔽.zero) ▹ ≡.sym;
-        dv = ≡.refl;
-        dm = ≡.refl
-        }
-
-      rpcsd : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-            → RPc-Sd 𝕃.[ r₁ , (𝔽.toℕ (Skami.pc sk) ℕ.+ nibarda) mod _ ] sk sk'
-      rpcsd = {!!}
-
-      rpcsd0 : 𝔽.toℕ r₁ ≡ 0 → RPc-Sd 𝕃.[] sk sk'
-      rpcsd0 = {!!}
+  jalr : {b r m : ℕ}
+       → (r₁ r₂ : 𝔽 r)
+       → ∀ {a} → {A : Set a}
+       → Instruction A b r m
+  jalr = Arvis.RV.Jalr.jalr.jalr
 \end{code}
 
 \begin{code}
-  module jr {b r m : ℕ} (r₁ : 𝔽 r) where
-    f0 : 𝔽 r
-    f0 = 𝔽0 r₁
-
-    jr : ∀ {a} → {A : Set a} → Instruction A b r m
-    jr = jalr.jalr f0 r₁
-
-    module Veritas {a} {A : Set a} (sk : Skami b r m A) where
-      open jalr {b} {m = m} f0 r₁
-      open f sk
-        renaming (
-          *r₂ to *r₁
-        )
-
-      sk' : typeOf sk
-      sk' = Instruction.f jalr sk
-
-      pc-r₁ : Skami.pc sk' ≡ *r₁
-      pc-r₁ = ≡.refl
-
-      rdun : (_≡_ on Rucyca'a.reg ∘ Skami.rucyca'a) sk sk'
-      rdun = 0-dro-s f0 pc+nb _ _ ≡.refl (𝔽0.Veritas.d0 _ ▹ ≡.sym)
-
-      mdun : (_≡_ on Skami.mem) sk' sk
-      mdun = ≡.refl
-
-      vdun : (_≡_ on Skami.vrici) sk' sk
-      vdun = ≡.refl
-
-      b32→4 : ℕ.suc b ≡ 32 → nibarda ≡ 4
-      b32→4 = {!!}
-
-      rpcs : RPc-S 𝕃.[ f0 ] sk sk'
-      rpcs = record {
-        dr = λ _ N → 𝕍P.lookup∘updateAt′ _ _ (N 𝔽.zero) _;
-        dv = ≡.refl;
-        dm = ≡.refl
-        }
-
-      rpcsd0 : RPc-Sd 𝕃.[] sk sk'
-      rpcsd0 = {!!}
+  jr : {b r m : ℕ}
+     → (r₁ : 𝔽 r)
+     → ∀ {a} → {A : Set a}
+     → Instruction A b r m
+  jr = Arvis.RV.Jalr.jr.jr
 \end{code}
 
 \begin{code}
