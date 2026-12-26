@@ -257,6 +257,7 @@ import Arvis.RV.Vrici
 import Arvis.RV.Jalr
 import Arvis.RV.BXX
 import Arvis.RV.Add
+import Arvis.RV.Sub
 \end{code}
 
 \begin{code}
@@ -312,104 +313,11 @@ module Instructions where
 \end{code}
 
 \begin{code}
-  module sub {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
-    nibarda : ℕ
-    nibarda = {!!}
-
-    opf : ℕ → ℕ → ℕ
-    opf x z = x ℕ.+_ $ ℕ.suc b ℕ.∸ z
-
-    open op1x3 b r m nibarda r₁ r₂ r₃ (inj₂ opf)
-
-    sub : ∀ {a} → {A : Set a} → Instruction A b r m
-    sub = op
-
-    module Veritas {a} {A : Set a} (sk : Skami b r m A) where
-      sk' : Skami b r m A
-      sk' = Instruction.f sub sk
-
-      private
-        ri : Skami b r m A → 𝔽 r → 𝔽 $ ℕ.suc b
-        ri = 𝕍.lookup ∘_ $ Rucyca'a.reg ∘ Skami.rucyca'a
-
-      rpcs : RPc-S 𝕃.[ r₁ ] sk sk'
-      rpcs = Veritas-S.rpcs sk
-
-      rpcsd : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-            → RPc-Sd 𝕃.[ r₁ , {!!} ] sk sk'
-      rpcsd = {!!}
-
-      rpcsd0 : 𝔽.toℕ r₁ ≡ 0 → RPc-Sd 𝕃.[] sk sk'
-      rpcsd0 = {!!}
-
-      sub⍨ : ((_≡_ on ri sk)
-               r₂
-               r₃)
-           → 𝔽.zero ≡ _
-      sub⍨ d with 𝔽.toℕ r₁ ≟ 0
-      ... | yes d0 = {!!}
-      ... | no N = ≡.sym $ begin
-        ri sk' r₁ ≡⟨ RPc-Sd.dr' (Veritas-S.rpcsd! sk N) 𝔽.zero ▹ ≡.sym ⟩
-        *r₁'! ≡⟨ ≡.refl ⟩
-        (𝔽.toℕ *r₂ ℕ.+ (ℕ.suc b ℕ.∸ 𝔽.toℕ *r₃)) mod _ ≡⟨ ≡.refl ⟩
-        _ ≡⟨ d ▹ ≡.sym ▹ cong (λ x → (𝔽.toℕ *r₂ ℕ.+_ $ ℕ.suc b ℕ.∸ 𝔽.toℕ x) mod _) ⟩
-        (𝔽.toℕ *r₂ ℕ.+ (ℕ.suc b ℕ.∸ 𝔽.toℕ *r₂)) mod _ ≡⟨ {!!} ⟩
-        (ℕ.suc b ℕ.+_ $ 𝔽.toℕ *r₂ ℕ.∸ 𝔽.toℕ *r₂) mod _ ≡⟨ ≡.refl ⟩
-        _ ≡⟨ ℕP.n∸n≡0 (𝔽.toℕ *r₂) ▹ cong (λ x → (ℕ.suc b ℕ.+ x) mod _) ⟩
-        (ℕ.suc b ℕ.+ 0) mod _ ≡⟨ ℕP.+-comm (ℕ.suc b) 0 ▹ cong (_mod _) ⟩
-        ℕ.suc b mod _ ≡⟨ fromℕ<0 (ℕ.n%n≡0 b) (ℕ.m%n<n (ℕ.suc b) b) ⟩
-        𝔽.zero ∎
-        where
-        open f sk
-        open ≡.≡-Reasoning
-        fromℕ<0 : {m n : ℕ}
-                → m ≡ 0
-                → (ml : m ℕ.< ℕ.suc n)
-                → 𝔽.fromℕ< ml ≡ 𝔽.zero
-        fromℕ<0 {0} ≡.refl _ = ≡.refl
-        fromℕ<0 {ℕ.suc _} ()
-
-      -- | .i co'e ja fegli la .varik.
-      -- .i la .varik. na toldji lo nu vo'a zengau pe'a fi le ka frili fa lo nu jimpe fi ce'u
-      +∘sub : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-            → (_≡_
-                (ri sk r₂)
-                ((_mod ℕ.suc b)
-                  (ℕ._+_
-                    (𝔽.toℕ $ ri sk' r₁)
-                    (𝔽.toℕ $ ri sk r₃))))
-      +∘sub N = ≡.sym $ begin
-        gfx (ri sk' r₁) (ri sk r₃) ≡⟨ ≡.refl ⟩
-        _ ≡⟨ (_▹_
-               (RPc-Sd.dr' (rpcsd! N) 𝔽.zero ▹ ≡.sym)
-               (cong $ (gfx ⍨) $ ri sk r₃)) ⟩
-        gfx ((opf (ri' sk r₂) $ ri' sk r₃) mod _) (ri sk r₃) ≡⟨ {!!} ⟩
-        (ri' sk r₂ ℕ.+ (ℕ.suc b ℕ.∸ ri' sk r₃) ℕ.+ ri' sk r₃) mod _ ≡⟨ ≡.refl ⟩
-        _ ≡⟨ ℕP.+-assoc (ri' sk r₂) _ _ ▹ cong (_mod _) ⟩
-        (ri' sk r₂ ℕ.+ ((ℕ.suc b ℕ.∸ ri' sk r₃) ℕ.+ ri' sk r₃)) mod _ ≡⟨ {!!} ⟩
-        (ri' sk r₂ ℕ.+ ℕ.suc b) mod _ ≡⟨ ≡.refl ⟩
-        𝔽.fromℕ< {(ri' sk r₂ ℕ.+ ℕ.suc b) % ℕ.suc b} _ ≡⟨ {!!} ⟩
-        𝔽.fromℕ< {((ri' sk r₂ % ℕ.suc b) ℕ.+ (ℕ.suc b % ℕ.suc b)) % ℕ.suc b} _ ≡⟨ ≡.refl ⟩
-        ((ri' sk r₂ % ℕ.suc b) ℕ.+ (ℕ.suc b % ℕ.suc b)) mod _ ≡⟨ ≡.refl ⟩
-        _ ≡⟨ ℕ.n%n≡0 b ▹ cong (λ d → ((ri' sk r₂ % ℕ.suc b) ℕ.+ d) mod _) ⟩
-        ((ri' sk r₂ % ℕ.suc b) ℕ.+ 0) mod _ ≡⟨ ≡.refl ⟩
-        _ ≡⟨ ℕP.+-comm (ri' sk r₂ % ℕ.suc b) 0 ▹ cong (_mod _) ⟩
-        (ri' sk r₂ % ℕ.suc b) mod _ ≡⟨ ≡.refl ⟩
-        𝔽.fromℕ< {(ri' sk r₂ % ℕ.suc b) % ℕ.suc b} _ ≡⟨ ≡.refl ⟩
-        _ ≡⟨ ℕ.m≤n⇒m%n≡m {ri' sk r₂} {b} {!!} ▹ cong (λ n → 𝔽.fromℕ< {n % ℕ.suc b} $ ℕ.m%n<n n b) ⟩
-        𝔽.fromℕ< {ri' sk r₂ % ℕ.suc b} _ ≡⟨ ≡.refl ⟩
-        ri' sk r₂ mod _ ≡⟨ ≡.refl ⟩
-        𝔽.toℕ (ri sk r₂) mod _ ≡⟨ ≡.refl ⟩
-        𝔽.fromℕ< {𝔽.toℕ (ri sk r₂) % ℕ.suc b} _ ≡⟨ {!!} ⟩
-        ri sk r₂ ∎
-        where
-        open ≡.≡-Reasoning
-        gfx = λ x z → (𝔽.toℕ x ℕ.+ 𝔽.toℕ z) mod ℕ.suc b
-        ri' = 𝔽.toℕ ∘₂ ri
-        open Veritas-S sk
-          using (
-            rpcsd!
-          )
+  sub : {b r m : ℕ}
+      → (r₁ r₂ r₃ : 𝔽 r)
+      → ∀ {a} → {A : Set a}
+      → Instruction A b r m
+  sub = Arvis.RV.Sub.sub.sub
 \end{code}
 
 \begin{code}
