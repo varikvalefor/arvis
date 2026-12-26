@@ -264,6 +264,10 @@ module sll {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
   module Veritas {a} {A : Set a} (sk : Skami b r m A) where
     open f sk
 
+    dun : ¬_ $ 𝔽.toℕ r₁ ≡ 0
+        → 𝕍.lookup rx' r₁ ≡ *r₁'!
+    dun = {!!}
+
     rpcs : RPc-S 𝕃.[ r₁ ] sk f
     rpcs = Veritas-S.rpcs sk
 
