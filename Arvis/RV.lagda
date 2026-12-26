@@ -1461,7 +1461,7 @@ module Instructions where
     nibarda = {!!}
 
     opf : ℕ → ℕ → ℕ
-    opf = λ *r₂ *r₃ → *r₂ ℕ.*_ $ 2 ℕ.^ *r₃
+    opf *r₂ *r₃ = *r₂ ℕ.*_ $ 2 ℕ.^ *r₃
 
     open op1x3 b r m nibarda r₁ r₂ r₃ (inj₂ opf)
 
