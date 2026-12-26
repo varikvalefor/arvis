@@ -271,6 +271,14 @@ module sll {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
         → 𝕍.lookup rx' r₁ ≡ *r₁'!
     dun = N0-d-s _ _ _ _ ≡.refl
 
+    dunV : ¬_ $ 𝔽.toℕ r₁ ≡ 0
+        → (_≡_
+            (𝔽.toℕ $ 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a f) r₁)
+            (_%_
+              (𝔽.toℕ *r₂ ℕ.* (2 ℕ.^ (𝔽.toℕ *r₃ % ℕ.suc b)))
+              (ℕ.suc b)))
+    dunV = {!!}
+
     rpcs : RPc-S 𝕃.[ r₁ ] sk f
     rpcs = Veritas-S.rpcs sk
 
