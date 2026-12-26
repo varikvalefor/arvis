@@ -264,6 +264,9 @@ module sll {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
   module Veritas {a} {A : Set a} (sk : Skami b r m A) where
     open f sk
 
+    b32→4 : ℕ.suc b ≡ 32 → nibarda ≡ 4
+    b32→4 = {!!}
+
     dun : ¬_ $ 𝔽.toℕ r₁ ≡ 0
         → 𝕍.lookup rx' r₁ ≡ *r₁'!
     dun = N0-d-s _ _ _ _ ≡.refl
