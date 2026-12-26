@@ -335,7 +335,7 @@ module Instructions where
      → (r₁ r₂ r₃ : 𝔽 r)
      → ∀ {a} → {A : Set a}
      → Instruction A b r m
-  or = Arvis.RV.Or.or.or
+  or = Arvis.RV.Or.or
 \end{code}
 
 \begin{code}
