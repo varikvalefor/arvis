@@ -264,6 +264,9 @@ module sll {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
   module Veritas {a} {A : Set a} (sk : Skami b r m A) where
     open f sk
 
+    ri : Skami b r m A → 𝔽 r → 𝔽 $ ℕ.suc b
+    ri s r = 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a s) r
+
     b32→4 : ℕ.suc b ≡ 32 → nibarda ≡ 4
     b32→4 = {!!}
 
@@ -275,7 +278,7 @@ module sll {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
         → (_≡_
             (𝔽.toℕ $ 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a f) r₁)
             (_%_
-              (𝔽.toℕ *r₂ ℕ.* (2 ℕ.^ (𝔽.toℕ *r₃ % ℕ.suc b)))
+              (𝔽.toℕ (ri sk r₂) ℕ.* (2 ℕ.^ (𝔽.toℕ (ri sk r₃) % ℕ.suc b)))
               (ℕ.suc b)))
     dunV = {!!}
 
