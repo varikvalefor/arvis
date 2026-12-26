@@ -260,6 +260,7 @@ import Arvis.RV.Add
 import Arvis.RV.Sub
 import Arvis.RV.And
 import Arvis.RV.Or
+import Arvis.RV.Xor
 \end{code}
 
 \begin{code}
@@ -339,172 +340,11 @@ module Instructions where
 \end{code}
 
 \begin{code}
-  module xor {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
-    module 𝔣_sivni where
-      ℕ⊔𝔽 : (m n : ℕ)
-          → let T = 𝔽 $ 1 ℕ.+_ $ m ℕ.⊔ n in
-            T × T
-      ℕ⊔𝔽 m n = 𝔽.fromℕ< {m} mlm , 𝔽.fromℕ< {n} mln
-        where
-        mlm = {!!}
-        mln = {!!}
-
-      xorB : 𝔽 2 → 𝔽 2 → ℕ
-      xorB x z = if (x ≡ᵇ z) 0 1
-
-      𝔣' : {n : ℕ} → 𝔽 n → 𝔽 n → ℕ
-      𝔣' {n} m o = 𝕃.sum $ 𝕃.map (Σ.uncurry xorB ∘ ith) $ 𝕃.allFin $ log n 2
-        where
-        ith : 𝔽 $ log n 2 → 𝔽 2 × 𝔽 2
-        ith x = bitn (𝔽.toℕ m) (𝔽.toℕ x) , bitn (𝔽.toℕ o) (𝔽.toℕ x)
-
-    𝔣 : ℕ → ℕ → ℕ
-    𝔣 = Σ.uncurry 𝔣' ∘₂ ℕ⊔𝔽
-      where
-      open 𝔣_sivni
-
-    open op1x3 b r m {!!} r₁ r₂ r₃ (inj₂ 𝔣)
-
-    xor : ∀ {a} → {A : Set a} → Instruction A b r m
-    xor = op
-
-    module Veritas {a} {A : Set a} (sk : Skami b r m A) where
-      module 𝔣 where
-        module Sivni where
-          open 𝔣_sivni
-
-          ℕ⊔𝔽₁ : (m n : ℕ) → m ≡ 𝔽.toℕ (Σ.proj₁ $ ℕ⊔𝔽 m n)
-          ℕ⊔𝔽₁ _ _ = toℕ-fromℕ< _ ▹ ≡.sym
-
-          ℕ⊔𝔽₂ : (m n : ℕ) → n ≡ 𝔽.toℕ (Σ.proj₂ $ ℕ⊔𝔽 m n)
-          ℕ⊔𝔽₂ _ _ = toℕ-fromℕ< _ ▹ ≡.sym
-
-          xorB⍨ : (x z : 𝔽 2) → xorB x z ≡ xorB z x
-          xorB⍨ _ _ = cong (λ b → if b 0 1) ≡≡≡ʸ
-            where
-            ≡≡≡ʸ : ∀ {a} → {A : Set a}
-                 → ⦃ _ : Eq A ⦄
-                 → {x z : A}
-                 → (_≡_
-                     (isYes $ x ≟ z)
-                     (isYes $ z ≟ x))
-            ≡≡≡ʸ = {!!}
-
-          𝔣'⍨ : {n : ℕ} → (x z : 𝔽 n) → 𝔣' x z ≡ 𝔣' z x
-          𝔣'⍨ = {!!}
-
-        xor∘xor : (m n : ℕ) → n ≡_ $ 𝔣 m $ 𝔣 m n
-        xor∘xor = {!!}
-
-        xor⍨ : (m : ℕ) → 0 ≡ 𝔣 m m
-        xor⍨ = {!!}
-
-        xor0 : (m : ℕ) → m ≡ 𝔣 m 0
-        xor0 = {!!}
-
-        xor⍨₂ : (m n : ℕ) → 𝔣 m n ≡ 𝔣 n m
-        xor⍨₂ = {!!}
-
-        xor-nth : (m n i : ℕ)
-                → (_≡_
-                    (bitn (𝔣 m n) i)
-                    (if (bitn m i ≡ᵇ bitn n i) (𝔽.# 0) $ 𝔽.# 1))
-        xor-nth = {!!}
-
-        xor-a : (m n o : ℕ)
-              → (_≡_
-                  (𝔣 m $ 𝔣 n o)
-                  (𝔣 (𝔣 m n) o))
-        xor-a = {!!}
-
-      sk' : Skami b r m A
-      sk' = Instruction.f xor sk
-
-      private
-        ri : Skami b r m A → 𝔽 r → 𝔽 $ ℕ.suc b
-        ri = 𝕍.lookup ∘_ $ Rucyca'a.reg ∘ Skami.rucyca'a
-
-      -- | .i zu'edji tu'a lo su'u filri'a lo nu ciksi
-      -- fo lo zmadu be fi le ka ce'u cmalu
-      Vrc : (P₁ : ℕ → ℕ → Set)
-          → (P₂ : ℕ → Set)
-          → ((m n : ℕ) → P₁ m n → P₂ $ 𝔣 m n)
-          → (P₁ on 𝔽.toℕ ∘ ri sk) r₁ r₂
-          → {!!} ∋ Set
-          → P₂ $ 𝔽.toℕ $ ri sk' r₁
-      Vrc = {!!}
-
-      xor0 : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-           → ri sk r₃ ≡ 𝔽.zero
-           → ri sk' r₁ ≡ ri sk r₂
-      xor0 N d = begin
-        ri sk' r₁ ≡⟨ {!!} ⟩
-        𝔣 (rix r₂) (rix r₃) mod _ ≡⟨ ≡.refl ⟩
-        _ ≡⟨ d ▹ cong (λ x → 𝔣 (rix r₂) (𝔽.toℕ x) mod _) ⟩
-        𝔣 (rix r₂) 0 mod _ ≡⟨ ≡.refl ⟩
-        _ ≡⟨ 𝔣.xor0 (rix r₂) ▹ ≡.sym ▹ cong (_mod _) ⟩
-        rix r₂ mod _ ≡⟨ ≡.refl ⟩
-        𝔽.fromℕ< {rix r₂ % ℕ.suc b} (ℕ.m%n<n (rix r₂) b) ≡⟨ ≡.refl ⟩
-        _ ≡⟨ {!!} ▹ ℕ-fromℕ<-≡ ⟩
-        𝔽.fromℕ< {rix r₂} {!!} ≡⟨ {!!} ⟩
-        ri sk r₂ ∎
-        where
-        rix = 𝔽.toℕ ∘ ri sk
-        ℕ-fromℕ<-≡ : {m n f : ℕ}
-                   → m ≡ n
-                   → {mln : n ℕ.< f}
-                   → {mlm : m ℕ.< f}
-                   → 𝔽.fromℕ< mln ≡ 𝔽.fromℕ< mlm
-        ℕ-fromℕ<-≡ d = DFP.fromℕ<-cong _ _ (≡.sym d) _ _
-        open ≡.≡-Reasoning
-
-      xor⍨₂ : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-            → ri sk r₂ ≡ ri sk r₃
-            → ri sk' r₁ ≡ 𝔽.zero
-      xor⍨₂ = {!!}
-
-      xor-nth : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-              → (i : ℕ)
-              → (_≡_
-                  (bitn (𝔽.toℕ $ ri sk' r₁) i)
-                  (if
-                    (_≡ᵇ_
-                      (_⍨ bitn i $ 𝔽.toℕ $ ri sk r₂)
-                      (_⍨ bitn i $ 𝔽.toℕ $ ri sk r₃))
-                    (𝔽.# 0)
-                    (𝔽.# 1)))
-      xor-nth N i = begin
-        bitn (𝔽.toℕ $ ri sk' r₁) i ≡⟨ ≡.refl ⟩
-        _ ≡⟨ (cong
-               (_⍨ bitn i ∘ 𝔽.toℕ)
-               (≡.sym
-                 (RPc-Sd.dr'
-                   (Veritas-S.rpcsd! sk N)
-                   𝔽.zero))) ⟩
-        bitn (𝔽.toℕ $ 𝔣 *r₂ *r₃ mod ℕ.suc b) i ≡⟨ ≡.refl ⟩
-        bi (𝔽.toℕ $ 𝔣 *r₂ *r₃ mod ℕ.suc b) ≡⟨ ≡.refl ⟩
-        _ ≡⟨ DFP.toℕ-fromℕ< (ℕ.m%n<n (𝔣 *r₂ *r₃) b) ▹ cong bi ⟩
-        bi (𝔣 *r₂ *r₃ % ℕ.suc b) ≡⟨ {!!} ▹ cong bi ⟩
-        bi (𝔣 *r₂ *r₃) ≡⟨ ≡.refl ⟩
-        bitn (𝔣 *r₂ *r₃) i ≡⟨ ≡.refl ⟩
-        _ ≡⟨ 𝔣.xor-nth *r₂ *r₃ i ⟩
-        if B (𝔽.# 0) (𝔽.# 1) ∎
-        where
-        bi = _⍨ bitn i
-        ri' = 𝔽.toℕ ∘₂ ri
-        *r₂ = ri' sk r₂
-        *r₃ = ri' sk r₃
-        Bf = _⍨ bitn i ∘ 𝔽.toℕ ∘ ri sk
-        B = Bf r₂ ≡ᵇ Bf r₃
-        open ≡.≡-Reasoning
-
-      rpcs : RPc-S 𝕃.[ r₁ ] sk sk'
-      rpcs = Veritas-S.rpcs sk
-
-      rpcsd : RPc-Sd 𝕃.[ r₁ , {!!} ] sk sk'
-      rpcsd = {!!}
-
-  xor = xor.xor
+  xor : {b r m : ℕ}
+      → (r₁ r₂ r₃ : 𝔽 r)
+      → ∀ {a} → {A : Set a}
+      → Instruction A b r m
+  xor = Arvis.RV.Xor.xor
 \end{code}
 
 \begin{code}
