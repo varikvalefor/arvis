@@ -266,7 +266,7 @@ module sll {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
 
     dun : ¬_ $ 𝔽.toℕ r₁ ≡ 0
         → 𝕍.lookup rx' r₁ ≡ *r₁'!
-    dun = {!!}
+    dun = N0-d-s _ _ _ _ ≡.refl
 
     rpcs : RPc-S 𝕃.[ r₁ ] sk f
     rpcs = Veritas-S.rpcs sk
