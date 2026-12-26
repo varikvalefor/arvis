@@ -259,6 +259,7 @@ import Arvis.RV.BXX
 import Arvis.RV.Add
 import Arvis.RV.Sub
 import Arvis.RV.And
+import Arvis.RV.Or
 \end{code}
 
 \begin{code}
@@ -330,55 +331,11 @@ module Instructions where
 \end{code}
 
 \begin{code}
-  module or {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
-    open op1x3 b r m {!!} r₁ r₂ r₃ {!!}
-
-    or : ∀ {a} → {A : Set a} → Instruction A b r m
-    or = op
-
-    module Veritas {a} {A : Set a} (sk : Skami b r m A) where
-      sk' : Skami b r m A
-      sk' = Instruction.f or sk
-
-      rpcs : RPc-S 𝕃.[ r₁ ] sk sk'
-      rpcs = Veritas-S.rpcs sk
-
-      private
-        ri : Skami b r m A → 𝔽 r → 𝔽 $ ℕ.suc b
-        ri = 𝕍.lookup ∘_ $ Rucyca'a.reg ∘ Skami.rucyca'a
-
-      module _ (N : ¬_ $ 𝔽.toℕ r₁ ≡ 0) where
-        or0 : ri sk r₃ ≡ 𝔽.zero
-            → ri sk' r₁ ≡ ri sk r₂
-        or0 = {!!}
-
-        or⍨ : ri sk r₂ ≡ ri sk r₃ → ri sk' r₁ ≡ ri sk r₂
-        or⍨ = {!!}
-
-        or≥₁ : ri sk' r₁ 𝔽.≥ ri sk r₂
-        or≥₁ = {!!}
-
-        or≥₂ : ri sk' r₁ 𝔽.≥ ri sk r₃
-        or≥₂ = {!!}
-
-        or-nth : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-               → (i : ℕ)
-               → (_≡_
-                   (bitn (𝔽.toℕ $ ri sk' r₁) i)
-                   (if
-                     (ℕ._≤ᵇ_
-                       1
-                       (ℕ._+_
-                         (𝔽.toℕ $ _⍨ bitn i $ 𝔽.toℕ $ ri sk r₂)
-                         (𝔽.toℕ $ _⍨ bitn i $ 𝔽.toℕ $ ri sk r₃)))
-                     (𝔽.# 1)
-                     (𝔽.# 0)))
-        or-nth = {!!}
-
-        rpcsd : RPc-Sd 𝕃.[ r₁ , {!!} ] sk sk'
-        rpcsd = {!!}
-
-  or = or.or
+  or : {b r m : ℕ}
+     → (r₁ r₂ r₃ : 𝔽 r)
+     → ∀ {a} → {A : Set a}
+     → Instruction A b r m
+  or = Arvis.RV.And.and.and
 \end{code}
 
 \begin{code}
