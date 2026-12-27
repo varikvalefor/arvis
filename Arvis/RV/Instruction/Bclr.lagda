@@ -259,9 +259,6 @@ module bclr {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
   modulus : ℕ
   modulus = ℕ.suc {!!}
 
-  smj : ℕ → ℕ → ℕ
-  smj x z = x ℕ.+_ $ 2 ℕ.∸ (z % modulus)
-
   opf : ℕ → ℕ → ℕ
   opf *r₂ *r₃ = if bit≡0 *r₂ $ *r₃ ℕ.∸_ $ 2 ℕ.^ *r₃
     where
