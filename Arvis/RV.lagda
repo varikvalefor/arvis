@@ -263,6 +263,7 @@ import Arvis.RV.Or
 import Arvis.RV.Xor
 import Arvis.RV.Sll
 import Arvis.RV.Instruction.Srl
+import Arvis.RV.Instruction.Slli
 \end{code}
 
 \begin{code}
@@ -366,52 +367,12 @@ module Instructions where
 \end{code}
 
 \begin{code}
-  private
-    slli-nibarda : ℕ
-    slli-nibarda = {!!}
-
-  module slli {b r m : ℕ}
-              (r₁ r₂ : 𝔽 r)
-              (imm : 𝔽 $ i-size b r m slli-nibarda) where
-    nibarda : ℕ
-    nibarda = slli-nibarda
-
-    opf : ℕ → ℕ → ℕ
-    opf imm *r₂ = *r₂ ℕ.*_ $ 2 ℕ.^_ $ imm % ℕ.suc b
-
-    open op1x1i b r m nibarda r₁ r₂ imm opf
-
-    slli : ∀ {a} → {A : Set a} → Instruction A b r m
-    slli = op
-
-    module Veritas {a} {A : Set a} (sk : Skami b r m A) where
-      open f sk
-
-      b32→4 : ℕ.suc b ≡ 32 → nibarda ≡ 4
-      b32→4 = {!!}
-
-      dun : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-          → 𝕍.lookup reg' r₁ ≡ *r₁'!
-      dun = N0-d-s _ _ _ _ ≡.refl
-
-      dunV : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-          → (_≡_
-              (𝔽.toℕ $ 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a f) r₁)
-              (_%_
-                (𝔽.toℕ *r₂ ℕ.* (2 ℕ.^ (𝔽.toℕ imm % ℕ.suc b)))
-                (ℕ.suc b)))
-      dunV N = ≡.trans (dun N ▹ cong 𝔽.toℕ) $ toℕ-fromℕ< _
-
-      dun' : (r₄ : 𝔽 _)
-           → ¬_ $ r₄ ≡ r₁
-           → let ra = Rucyca'a.reg ∘ Skami.rucyca'a in
-             𝕍.lookup (ra f) r₄ ≡ 𝕍.lookup (ra sk) r₄
-      dun' = N0-d-s' r₁ *r₁'! reg reg' ≡.refl
-
-      rpcs : RPc-S 𝕃.[ r₁ ] sk $ Instruction.f slli sk
-      rpcs = {!!}
-
-  slli = slli.slli
+  slli : {b r m : ℕ}
+       → (r₁ r₂ : 𝔽 r)
+       → (imm : 𝔽 _)
+       → ∀ {a} → {A : Set a}
+       → Instruction A b r m
+  slli = Arvis.RV.Instruction.Slli.slli
 \end{code}
 
 \begin{code}
