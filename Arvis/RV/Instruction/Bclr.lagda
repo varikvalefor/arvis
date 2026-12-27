@@ -346,6 +346,9 @@ module bclr {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
         *r₂- : 𝔽 $ ℕ.suc b
         *r₂- = {!!}
 
+      *r₂-ℕ : 𝔽.toℕ *r₂- ≡ 𝔽.toℕ *r₂ ℕ.∸ (2 ℕ.^ 𝔽.toℕ *r₃)
+      *r₂-ℕ = {!!}
+
       rpcsd : RPc-Sd 𝕃.[ r₁ , *r₁'! ] sk sk'
       rpcsd = Veritas-S.rpcsd! sk N
 
