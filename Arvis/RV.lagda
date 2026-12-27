@@ -260,7 +260,7 @@ import Arvis.RV.Instruction.Add
 import Arvis.RV.Instruction.Sub
 import Arvis.RV.Instruction.And
 import Arvis.RV.Instruction.Or
-import Arvis.RV.Xor
+import Arvis.RV.Instruction.Xor
 import Arvis.RV.Instruction.Sll
 import Arvis.RV.Instruction.Srl
 import Arvis.RV.Instruction.Slli
@@ -349,7 +349,7 @@ module Instructions where
       → (r₁ r₂ r₃ : 𝔽 r)
       → ∀ {a} → {A : Set a}
       → Instruction A b r m
-  xor = Arvis.RV.Xor.xor
+  xor = Arvis.RV.Instruction.Xor.xor
 \end{code}
 
 \begin{code}
