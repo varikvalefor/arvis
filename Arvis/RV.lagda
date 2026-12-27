@@ -266,6 +266,7 @@ import Arvis.RV.Instruction.Srl
 import Arvis.RV.Instruction.Slli
 import Arvis.RV.Instruction.Srli
 import Arvis.RV.Instruction.Mul
+import Arvis.RV.Instruction.Addi
 \end{code}
 
 \begin{code}
@@ -419,62 +420,12 @@ module Instructions where
 \end{code}
 
 \begin{code}
-  private
-    addi-nibarda : ℕ
-    addi-nibarda = {!!}
-
-  module addi {b r mx : ℕ}
-              (r₁ r₂ : 𝔽 r)
-              (i : 𝔽 $ i-size b r mx addi-nibarda) where
-    nibarda : ℕ
-    nibarda = addi-nibarda
-
-    open op1x1i b r mx nibarda r₁ r₂ i ℕ._+_
-
-    addi : ∀ {a} → {A : Set a} → Instruction A b r mx
-    addi = op
-
-    module Veritas {a} {A : Set a} (sk : Skami b r mx A) where
-      open f sk
-
-      sk' : Skami b r mx A
-      sk' = Instruction.f addi sk
-
-      rgra : ∀ {a} → {A : Set a}
-           → {b r m : ℕ}
-           → Skami b r m A
-           → Vec (𝔽 $ ℕ.suc b) r
-      rgra = Rucyca'a.reg ∘ Skami.rucyca'a
-
-      module _ (N : ¬_ $ 𝔽.toℕ r₁ ≡ 0) where
-        r₁+ : (_≡_
-                (𝔽.toℕ $ 𝕍.lookup (rgra sk') r₁)
-                ((_% ℕ.suc b)
-                  (𝔽.toℕ i ℕ.+_ $ 𝔽.toℕ $ 𝕍.lookup (rgra sk) r₂)))
-        r₁+ = begin
-          𝔽.toℕ (𝕍.lookup (rgra f) r₁) ≡⟨ ≡.refl ⟩
-          _ ≡⟨ 𝕍P.lookup∘updateAt r₁ _ ▹ cong 𝔽.toℕ ⟩
-          𝔽.toℕ *r₁' ≡⟨ ≡.refl ⟩
-          𝔽.toℕ (if (𝔽.toℕ r₁ ≡ᵇ 0) *r₁ *r₁'!) ≡⟨ ≡.refl ⟩
-          _ ≡⟨ ¬≡⇒¬≡ᵇ N ▹ cong (λ b → 𝔽.toℕ $ if b *r₁ *r₁'!) ⟩
-          𝔽.toℕ *r₁'! ≡⟨ toℕ-fromℕ< _ ⟩
-          _ ∎
-          where
-          *r₁ = 𝕍.lookup reg r₁
-          open ≡.≡-Reasoning
-
-      b32→4 : ℕ.suc b ≡ 32 → nibarda ≡ 4
-      b32→4 = {!!}
-
-      drpc : RPc-S 𝕃.[ r₁ ] sk sk'
-      drpc = record {
-        dr = λ j N → 𝕍P.lookup∘updateAt′ _ _ (N 𝔽.zero) _;
-        dv = ≡.refl;
-        dm = ≡.refl
-        }
-
-      rpcd : ¬_ $ 𝔽.toℕ r₁ ≡ 0 → RPc-Sd 𝕃.[ r₁ , {!!} ] sk sk'
-      rpcd = {!!}
+  addi : {b r m : ℕ}
+       → (r₁ r₂ : 𝔽 r)
+       → (imm : 𝔽 _)
+       → ∀ {a} → {A : Set a}
+       → Instruction A b r m
+  addi = Arvis.RV.Instruction.Addi.addi.addi
 \end{code}
 
 \begin{code}
