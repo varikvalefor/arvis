@@ -255,7 +255,7 @@ import Arvis.RV.Vrici
     module Instructions
   )
 import Arvis.RV.Instruction.Jalr
-import Arvis.RV.BXX
+import Arvis.RV.Instruction.BXX
 import Arvis.RV.Add
 import Arvis.RV.Sub
 import Arvis.RV.And
@@ -289,7 +289,7 @@ module Instructions where
       → (imm : 𝔽 _)
       → ∀ {a} → {A : Set a}
       → Instruction A b r m
-  beq = Arvis.RV.BXX.beq.beq
+  beq = Arvis.RV.Instruction.BXX.beq.beq
 \end{code}
 
 \begin{code}
@@ -297,7 +297,7 @@ module Instructions where
       → (_ : Set ∋ _)
       → ∀ {a} → {A : Set a}
       → Instruction A b r m
-  bne = Arvis.RV.BXX.bne.bne
+  bne = Arvis.RV.Instruction.BXX.bne.bne
 \end{code}
 
 \begin{code}

@@ -111,7 +111,7 @@ ni'o bau la .lojban.\ joi la'oi .Agda.\ la .varik.\ cu ciksi tu'a la'o zoi.\ RIS
 -- {-# OPTIONS --safe #-}
 {-# OPTIONS --allow-unsolved-metas #-}
 
-module Arvis.RV.BXX where
+module Arvis.RV.Instruction.BXX where
 open import Level
   using (
     _⊔_;
