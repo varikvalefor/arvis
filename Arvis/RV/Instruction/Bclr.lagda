@@ -94,7 +94,7 @@
 \newcommand\IC\AgdaInductiveConstructor
 \newcommand\OpF[1]{\AgdaOperator{\F{#1}}}
 
-% \title{le me'oi .Agda.\ ke co'e ja velcki be tu'a la'o zoi.\ RISC-V\ .zoi.}
+\title{le me'oi .Agda.\ ke co'e ja velcki be tu'a la'o zoi. \texttt{bclr}\ .zoi.\ pe la'o zoi.\ RISC-V\ .zoi.}
 \author{la .varik.\ .VALefor.}
 
 \begin{document}
