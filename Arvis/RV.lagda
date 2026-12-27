@@ -256,7 +256,7 @@ import Arvis.RV.Vrici
   )
 import Arvis.RV.Instruction.Jalr
 import Arvis.RV.Instruction.BXX
-import Arvis.RV.Add
+import Arvis.RV.Instruction.Add
 import Arvis.RV.Sub
 import Arvis.RV.And
 import Arvis.RV.Or
@@ -313,7 +313,7 @@ module Instructions where
       → (r₁ r₂ r₃ : 𝔽 r)
       → ∀ {a} → {A : Set a}
       → Instruction A b r m
-  add = Arvis.RV.Add.add.add
+  add = Arvis.RV.Instruction.Add.add.add
 \end{code}
 
 \begin{code}
@@ -512,7 +512,7 @@ module Instructions where
       ad = add r₁ r₂ (𝔽0 r₁)
 
     module Veritas {a} {A : Set a} (sk : Skami b r mx A) where
-      open Arvis.RV.Add.add {b} {m = mx} r₁ r₂ (𝔽0 r₁)
+      open Arvis.RV.Instruction.Add.add {b} {m = mx} r₁ r₂ (𝔽0 r₁)
       open op1x3 b r mx nibarda r₁ r₂ (𝔽0 r₁) (inj₁ opf)
       open f sk
 
@@ -521,7 +521,7 @@ module Instructions where
 
       drpc : RPc-S 𝕃.[ r₁ ] sk sk'
       drpc = record {
-        dr = λ j N → Arvis.RV.Add.add.Veritas.dun⁻¹ r₁ r₂ (𝔽0 r₁) sk j $ N 𝔽.zero;
+        dr = λ j N → Arvis.RV.Instruction.Add.add.Veritas.dun⁻¹ r₁ r₂ (𝔽0 r₁) sk j $ N 𝔽.zero;
         dv = ≡.refl;
         dm = ≡.refl
         }
