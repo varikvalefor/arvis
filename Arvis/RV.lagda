@@ -268,6 +268,7 @@ import Arvis.RV.Instruction.Srli
 import Arvis.RV.Instruction.Mul
 import Arvis.RV.Instruction.Addi
 import Arvis.RV.Instruction.Auipc
+import Arvis.RV.Instruction.Bclr
 \end{code}
 
 \begin{code}
@@ -616,129 +617,11 @@ module Instructions where
 \end{code}
 
 \begin{code}
-  module bclr {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
-    nibarda : ℕ
-    nibarda = {!!}
-
-    modulus : ℕ
-    modulus = ℕ.suc {!!}
-
-    smj : ℕ → ℕ → ℕ
-    smj x z = x ℕ.+_ $ 2 ℕ.∸ (z % modulus)
-
-    opf : ℕ → ℕ → ℕ
-    opf *r₂ *r₃ = if bit≡0 *r₂ $ smj *r₂ *r₃
-      where
-      bit≡0 = bitn *r₂ *r₃ ≡ᵇ 𝔽.zero
-
-    open op1x3 b r m nibarda r₁ r₂ r₃ (inj₂ opf)
-
-    bclr : ∀ {a} → {A : Set a} → Instruction A b r m
-    bclr = op
-
-    module Veritas {a} {A : Set a} (sk : Skami b r m A) where
-      open f sk
-
-      private
-        bit : 𝔽 2
-        bit = bitn (𝔽.toℕ *r₂) $ 𝔽.toℕ *r₃
-
-      b32→4 : b ≡ 32 → nibarda ≡ 4
-      b32→4 = {!!}
-
-      d0 : bit ≡ 𝔽.zero → *r₁'! ≡ *r₂
-      d0 = {!!}
-
-      sk' : typeOf sk
-      sk' = Instruction.f bclr sk
-
-      pc-s : Pc-Selidne nibarda sk sk'
-      pc-s = ≡.refl
-
-      ¬x0⇒*r₁'! : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-                 → ((_≡_ ⍨)
-                     *r₁'!
-                     (𝕍.lookup
-                       (Rucyca'a.reg $ Skami.rucyca'a sk')
-                       r₁))
-      ¬x0⇒*r₁'! N = begin
-        𝕍.lookup rx' r₁ ≡⟨ 𝕍P.lookup∘updateAt r₁ _ ⟩
-        *r₁' ≡⟨ ¬≡⇒¬≡ᵇ N ▹ cong (λ b → if b (𝕍.lookup rx r₁) *r₁'!) ⟩
-        *r₁'! ∎
-        where
-        open ≡.≡-Reasoning
-
-      *r₁'≤*r₂ : (let ra = Rucyca'a.reg ∘ Skami.rucyca'a in
-                  𝔽._≤_
-                   (𝕍.lookup (ra sk') r₁)
-                   (𝕍.lookup (ra sk) r₂))
-      *r₁'≤*r₂ with 𝔽.toℕ r₁ ≟ 0
-      ... | yes d = ≡.subst (𝔽._≤ _) 0≡*r₁' $ ℕ.z≤n
-        where
-        0≡*r₁' = ≡.trans dl $ ≡.sym $ 𝕍P.lookup∘updateAt r₁ _
-          where
-          dl :  𝔽.zero ≡ 𝕍.lookup rx r₁
-          dl = ≡.subst (λ i → 𝔽.zero ≡ 𝕍.lookup rx i) D x0'
-            where
-            𝔽>0 : {n : ℕ} → 𝔽 n → 0 ℕ.< n
-            𝔽>0 {0} ()
-            𝔽>0 {ℕ.suc n} _ = ℕ.s≤s ℕ.z≤n
-            x0' = Rucyca'a.x0 (Skami.rucyca'a sk) $ 𝔽>0 r₁
-            D = begin
-              𝔽.fromℕ< (𝔽>0 r₁) ≡⟨ {!!} ⟩
-              𝔽0 r₁ ≡⟨ 𝔽0-0 d ⟩
-              r₁ ∎
-              where
-              𝔽0-0 : {n : ℕ}
-                   → {f : 𝔽 n}
-                   → 𝔽.toℕ f ≡ 0
-                   → 𝔽0 f ≡ f
-              𝔽0-0 {ℕ.suc _} {𝔽.zero} _ = ≡.refl
-              𝔽0-0 {ℕ.suc (ℕ.suc _)} {𝔽.suc _} = λ ()
-              open ≡.≡-Reasoning
-      ... | no N with bit ≟ 𝔽.zero
-      ... | yes d = ℕP.≤-reflexive {!!}
-      ... | no Nb = {!!}
-
-      rpcs : RPc-S 𝕃.[ r₁ ] sk sk'
-      rpcs = record {
-        dr = λ _ N → 𝕍P.lookup∘updateAt′ _ _ (N 𝔽.zero) _;
-        dv = ≡.refl;
-        dm = ≡.refl
-        }
-
-      rpcsd' : 𝔽.toℕ r₁ ≡ 0 → RPc-Sd 𝕃.[] sk sk'
-      rpcsd' = Veritas-S.rpcsd0 sk
-
-      module _ (N : ¬_ $ 𝔽.toℕ r₁ ≡ 0) where
-        private
-          *r₂- : 𝔽 $ ℕ.suc b
-          *r₂- = {!!}
-
-        rpcsd : RPc-Sd 𝕃.[ r₁ , *r₁'! ] sk sk'
-        rpcsd = Veritas-S.rpcsd! sk N
-
-        rpcsd0 : bit ≡ 𝔽.zero
-               → RPc-Sd 𝕃.[ r₁ , *r₂ ] sk sk'
-        rpcsd0 d0 = record {
-          rpcs = rpcs;
-          dr' = {!!}
-          }
-
-        rpcsd1 : bit ≡ 𝔽.suc 𝔽.zero
-               → RPc-Sd 𝕃.[ r₁ , *r₂- ] sk sk'
-        rpcsd1 d0 = record {
-          rpcs = rpcs;
-          dr' = {!!}
-          }
-
-        rpcsd-⊎ : let D = λ x → RPc-Sd 𝕃.[ r₁ , x ] sk sk' in
-                  D *r₂ ⊎ D *r₂-
-        rpcsd-⊎ with bit | ≡.inspect (bitn $ 𝔽.toℕ *r₂) $ 𝔽.toℕ *r₃
-        ... | 𝔽.zero | ≡.[ d ] = inj₁ $ rpcsd0 d
-        ... | 𝔽.suc 𝔽.zero | ≡.[ d ] = inj₂ $ rpcsd1 d
-
-  bclr = bclr.bclr
+  bclr : {b r m : ℕ}
+       → (r₁ r₂ r₃ : 𝔽 r)
+       → ∀ {a} → {A : Set a}
+       → Instruction A b r m
+  bclr = Arvis.RV.Instruction.Bclr.bclr
 \end{code}
 
 \begin{code}
