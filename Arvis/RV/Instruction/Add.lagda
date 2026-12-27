@@ -152,14 +152,6 @@ open import Function
     _|>_ to _▹_;
     flip to _⍨
   )
-open import Data.Bool
-  using (
-    false;
-    true
-  )
-  renaming (
-    if_then_else_ to if
-  )
 open import Data.List
   as 𝕃
   using (
