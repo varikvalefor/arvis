@@ -277,6 +277,9 @@ module bclr {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
     b32→4 : b ≡ 32 → nibarda ≡ 4
     b32→4 = {!!}
 
+    d0 : bit ≡ 𝔽.zero → *r₁'! ≡ *r₂
+    d0 = {!!}
+
     sk' : typeOf sk
     sk' = Instruction.f bclr sk
 
@@ -368,9 +371,6 @@ module bclr {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
       rpcsd-⊎ with bit | ≡.inspect (bitn $ 𝔽.toℕ *r₂) $ 𝔽.toℕ *r₃
       ... | 𝔽.zero | ≡.[ d ] = inj₁ $ rpcsd0 d
       ... | 𝔽.suc 𝔽.zero | ≡.[ d ] = inj₂ $ rpcsd1 d
-
-    d0 : bit ≡ 𝔽.zero → *r₁'! ≡ *r₂
-    d0 = {!!}
 
 bclr = bclr.bclr
 \end{code}
