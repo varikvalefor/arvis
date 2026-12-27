@@ -276,6 +276,7 @@ module bclr {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
     open f sk
 
     private
+      -- | .i jai se djica
       bit : 𝔽 2
       bit = bitn (𝔽.toℕ *r₂) $ 𝔽.toℕ *r₃
 
