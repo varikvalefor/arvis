@@ -274,6 +274,9 @@ module bclr {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
       bit : 𝔽 2
       bit = bitn (𝔽.toℕ *r₂) $ 𝔽.toℕ *r₃
 
+      ra : Skami b r m A → 𝔽 r → 𝔽 $ ℕ.suc b
+      ra sk r = 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a sk) r
+
     b32→4 : b ≡ 32 → nibarda ≡ 4
     b32→4 = {!!}
 
@@ -286,9 +289,7 @@ module bclr {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
     ¬x0⇒*r₁'! : ¬_ $ 𝔽.toℕ r₁ ≡ 0
                → ((_≡_ ⍨)
                    *r₁'!
-                   (𝕍.lookup
-                     (Rucyca'a.reg $ Skami.rucyca'a sk')
-                     r₁))
+                   (ra sk' r₁))
     ¬x0⇒*r₁'! N = begin
       𝕍.lookup rx' r₁ ≡⟨ 𝕍P.lookup∘updateAt r₁ _ ⟩
       *r₁' ≡⟨ ¬≡⇒¬≡ᵇ N ▹ cong (λ b → if b (𝕍.lookup rx r₁) *r₁'!) ⟩
@@ -369,7 +370,7 @@ module bclr {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
       ... | 𝔽.zero | ≡.[ d ] = inj₁ $ rpcsd0 d
       ... | 𝔽.suc 𝔽.zero | ≡.[ d ] = inj₂ $ rpcsd1 d
 
-    d0 : bit ≡ 𝔽.zero → 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a sk') r₁ ≡ *r₂
+    d0 : bit ≡ 𝔽.zero → ra sk' r₁ ≡ *r₂
     d0 = {!!}
 
 bclr = bclr.bclr
