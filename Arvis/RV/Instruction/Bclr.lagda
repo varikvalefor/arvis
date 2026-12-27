@@ -369,7 +369,7 @@ module bclr {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
       ... | 𝔽.zero | ≡.[ d ] = inj₁ $ rpcsd0 d
       ... | 𝔽.suc 𝔽.zero | ≡.[ d ] = inj₂ $ rpcsd1 d
 
-    d0 : bit ≡ 𝔽.zero → 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a $ Instruction.f bclr sk) r₁ ≡ *r₂
+    d0 : bit ≡ 𝔽.zero → 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a $ sk') r₁ ≡ *r₂
     d0 = {!!}
 
 bclr = bclr.bclr
