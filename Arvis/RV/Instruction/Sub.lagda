@@ -111,7 +111,7 @@
 -- {-# OPTIONS --safe #-}
 {-# OPTIONS --allow-unsolved-metas #-}
 
-module Arvis.RV.Sub where
+module Arvis.RV.Instruction.Sub where
 open import Level
   using (
     _⊔_;
