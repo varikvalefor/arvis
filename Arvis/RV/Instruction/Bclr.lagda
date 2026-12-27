@@ -297,10 +297,9 @@ module bclr {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
       where
       open ≡.≡-Reasoning
 
-    *r₁'≤*r₂ : (let ra = Rucyca'a.reg ∘ Skami.rucyca'a in
-                𝔽._≤_
-                 (𝕍.lookup (ra sk') r₁)
-                 (𝕍.lookup (ra sk) r₂))
+    *r₁'≤*r₂ : (𝔽._≤_
+                 (ra sk' r₁)
+                 (ra sk r₂))
     *r₁'≤*r₂ with 𝔽.toℕ r₁ ≟ 0
     ... | yes d = ≡.subst (𝔽._≤ _) 0≡*r₁' $ ℕ.z≤n
       where
