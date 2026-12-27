@@ -264,6 +264,7 @@ import Arvis.RV.Xor
 import Arvis.RV.Instruction.Sll
 import Arvis.RV.Instruction.Srl
 import Arvis.RV.Instruction.Slli
+import Arvis.RV.Instruction.Srli
 \end{code}
 
 \begin{code}
@@ -376,72 +377,6 @@ module Instructions where
 \end{code}
 
 \begin{code}
-  private
-    srli-nibarda : ℕ
-    srli-nibarda = {!!}
-
-  module srli {b r m : ℕ}
-              (r₁ r₂ : 𝔽 r)
-              (imm : 𝔽 $ i-size b r m srli-nibarda) where
-    nibarda : ℕ
-    nibarda = srli-nibarda
-
-    opf : ℕ → ℕ → ℕ
-    opf imm *r₂ = (ℕ._div_
-                    *r₂
-                    (2 ℕ.^_ $ imm % ℕ.suc b)
-                    {2^n≢0 $ imm % ℕ.suc b})
-
-    open op1x1i b r m nibarda r₁ r₂ imm opf
-
-    srli : ∀ {a} → {A : Set a} → Instruction A b r m
-    srli = op
-
-    module Veritas {a} {A : Set a} (sk : Skami b r m A) where
-      open f sk
-
-      sk' : Skami b r m A
-      sk' = Instruction.f srli sk
-
-      b32→4 : ℕ.suc b ≡ 32 → nibarda ≡ 4
-      b32→4 = {!!}
-
-      dun : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-          → 𝕍.lookup reg' r₁ ≡ *r₁'!
-      dun = N0-d-s _ _ _ _ ≡.refl
-
-      dunV : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-          → (_≡_
-              (𝔽.toℕ $ 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a sk') r₁)
-              (_%_
-                (ℕ._div_
-                  (𝔽.toℕ *r₂)
-                  (2 ℕ.^ (𝔽.toℕ imm % ℕ.suc b))
-                  {_})
-                (ℕ.suc b)))
-      dunV N = ≡.trans (dun N ▹ cong 𝔽.toℕ) $ toℕ-fromℕ< _
-
-      dun' : (r₄ : 𝔽 _)
-           → ¬_ $ r₄ ≡ r₁
-           → let ra = Rucyca'a.reg ∘ Skami.rucyca'a in
-             𝕍.lookup (ra sk') r₄ ≡ 𝕍.lookup (ra sk) r₄
-      dun' = N0-d-s' r₁ *r₁'! reg reg' ≡.refl
-
-      rpcs : RPc-S 𝕃.[ r₁ ] sk sk'
-      rpcs = record {
-        dr = λ {j → λ N → dun' j $ N 𝔽.zero};
-        dv = ≡.refl;
-        dm = ≡.refl
-        }
-
-      rpcsd : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-            → RPc-Sd 𝕃.[ r₁ , *r₁'! ] sk sk'
-      rpcsd N = record {
-        rpcs = rpcs;
-        dr' = λ {𝔽.zero → dun N ▹ ≡.sym}
-        }
-
-  srli = srli.srli
 \end{code}
 
 \begin{code}
