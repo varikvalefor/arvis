@@ -216,10 +216,6 @@ open import Relation.Binary.PropositionalEquality
     _≡_
   )
 
-open import Arvis.Base
-  using (
-    Skami-S
-  )
 open import Arvis.RV.Vrici
 open Instructions
 \end{code}
