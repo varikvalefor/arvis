@@ -386,29 +386,11 @@ module Instructions where
 \end{code}
 
 \begin{code}
-  module mv {b r mx : ℕ} (r₁ r₂ : 𝔽 r) where
-    mv : ∀ {a} → {A : Set a} → Instruction A b r mx
-    mv {A = A} = record {
-      nibarda = Instruction.nibarda {A = A} ad;
-      f = Instruction.f ad
-      }
-      where
-      ad = add r₁ r₂ (𝔽0 r₁)
-
-    module Veritas {a} {A : Set a} (sk : Skami b r mx A) where
-      open Arvis.RV.Instruction.Add.add {b} {m = mx} r₁ r₂ (𝔽0 r₁)
-      open op1x3 b r mx nibarda r₁ r₂ (𝔽0 r₁) (inj₁ opf)
-      open f sk
-
-      sk' : Skami b r mx A
-      sk' = Instruction.f mv sk
-
-      drpc : RPc-S 𝕃.[ r₁ ] sk sk'
-      drpc = record {
-        dr = λ j N → Arvis.RV.Instruction.Add.add.Veritas.dun⁻¹ r₁ r₂ (𝔽0 r₁) sk j $ N 𝔽.zero;
-        dv = ≡.refl;
-        dm = ≡.refl
-        }
+  mv : {b r m : ℕ}
+     → (r₁ r₂ : 𝔽 r)
+     → ∀ {a} → {A : Set a}
+     → Instruction A b r m
+  mv = Arvis.RV.Instruction.Add.mv.mv
 \end{code}
 
 \begin{code}
