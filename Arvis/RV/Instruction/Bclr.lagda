@@ -256,9 +256,6 @@ module bclr {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
   nibarda : ℕ
   nibarda = {!!}
 
-  modulus : ℕ
-  modulus = ℕ.suc {!!}
-
   opf : ℕ → ℕ → ℕ
   opf *r₂ *r₃ = if bit≡0 *r₂ $ *r₃ ℕ.∸_ $ 2 ℕ.^ *r₃
     where
