@@ -111,7 +111,7 @@
 -- {-# OPTIONS --safe #-}
 {-# OPTIONS --allow-unsolved-metas #-}
 
-module Arvis.RV.Jalr where
+module Arvis.RV.Instruction.Jalr where
 open import Level
   using (
     _⊔_;

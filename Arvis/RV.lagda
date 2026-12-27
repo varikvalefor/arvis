@@ -254,7 +254,7 @@ import Arvis.RV.Vrici
   using (
     module Instructions
   )
-import Arvis.RV.Jalr
+import Arvis.RV.Instruction.Jalr
 import Arvis.RV.BXX
 import Arvis.RV.Add
 import Arvis.RV.Sub
@@ -272,7 +272,7 @@ module Instructions where
        → (r₁ r₂ : 𝔽 r)
        → ∀ {a} → {A : Set a}
        → Instruction A b r m
-  jalr = Arvis.RV.Jalr.jalr.jalr
+  jalr = Arvis.RV.Instruction.Jalr.jalr.jalr
 \end{code}
 
 \begin{code}
@@ -280,7 +280,7 @@ module Instructions where
      → (r₁ : 𝔽 r)
      → ∀ {a} → {A : Set a}
      → Instruction A b r m
-  jr = Arvis.RV.Jalr.jr.jr
+  jr = Arvis.RV.Instruction.Jalr.jr.jr
 \end{code}
 
 \begin{code}
