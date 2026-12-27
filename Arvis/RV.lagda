@@ -265,6 +265,7 @@ import Arvis.RV.Instruction.Sll
 import Arvis.RV.Instruction.Srl
 import Arvis.RV.Instruction.Slli
 import Arvis.RV.Instruction.Srli
+import Arvis.RV.Instruction.Mul
 \end{code}
 
 \begin{code}
@@ -394,39 +395,11 @@ module Instructions where
 \end{code}
 
 \begin{code}
-  module mul {b r mx : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
-    nibarda : ℕ
-    nibarda = {!!}
-
-    open op1x3 b r mx nibarda r₁ r₂ r₃ (inj₂ ℕ._*_)
-
-    mul : ∀ {a} → {A : Set a} → Instruction A b r mx
-    mul = op
-
-    module Veritas {a} {A : Set a} (sk : Skami b r mx A) where
-      open f sk
-
-      dun⁻¹ : (r₄ : 𝔽 r)
-            → ¬_ $ r₄ ≡ r₁
-            → (let rrc = Rucyca'a.reg ∘ Skami.rucyca'a in
-               let r4i = λ x → 𝕍.lookup (rrc x) r₄ in
-               (_≡_ on r4i)
-                sk
-                (sk ▹ Instruction.f mul))
-      dun⁻¹ r₄ N = ≡.sym $ begin
-        𝕍.lookup rx' r₄ ≡⟨ ≡.refl ⟩
-        _ ≡⟨ 𝕍P.lookup∘updateAt′ _ _ N rx ⟩
-        𝕍.lookup rx r₄ ∎
-        where
-        open ≡.≡-Reasoning
-
-      dun : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-          → let rx = Rucyca'a.reg ∘ Skami.rucyca'a in
-            let l = 𝔽.toℕ ∘ 𝕍.lookup (rx sk) in
-            (_≡_
-              (𝕍.lookup (rx $ Instruction.f mul sk) r₁)
-               ((l r₂ ℕ.* l r₃) mod ℕ.suc b))
-      dun = N0-d-s _ _ _ _ ≡.refl
+  mul : {b r m : ℕ}
+      → (r₁ r₂ r₃ : 𝔽 r)
+      → ∀ {a} → {A : Set a}
+      → Instruction A b r m
+  mul = Arvis.RV.Instruction.Mul.mul.mul
 \end{code}
 
 \begin{code}
