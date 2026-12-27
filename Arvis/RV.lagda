@@ -408,7 +408,9 @@ module Instructions where
     div = {!!}
 
   div = div.div
+\end{code}
 
+\begin{code}
   module divu {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
     divu : ∀ {a} → {A : Set a} → Instruction A b r m
     divu = {!!}
