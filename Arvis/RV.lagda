@@ -262,6 +262,7 @@ import Arvis.RV.And
 import Arvis.RV.Or
 import Arvis.RV.Xor
 import Arvis.RV.Sll
+import Arvis.RV.Instruction.Srl
 \end{code}
 
 \begin{code}
@@ -357,30 +358,11 @@ module Instructions where
 \end{code}
 
 \begin{code}
-  module srl {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
-    nibarda : ℕ
-    nibarda = {!!}
-
-    opf : ℕ → ℕ → ℕ
-    opf imm *r₂ = (ℕ._div_
-                    *r₂
-                    (2 ℕ.^_ $ imm % ℕ.suc b)
-                    {2^n≢0 $ imm % ℕ.suc b})
-
-    open op1x3 b r m nibarda r₁ r₂ r₃ (inj₂ opf)
-
-    srl = op
-
-    module Veritas {a} {A : Set a} (sk : Skami b r m A) where
-      open f sk
-
-      sk' : Skami b r m A
-      sk' = Instruction.f srl sk
-
-      rpcs : RPc-S 𝕃.[ r₁ ] sk sk'
-      rpcs = Veritas-S.rpcs sk
-
-  srl = srl.srl
+  srl : {b r m : ℕ}
+      → (r₁ r₂ r₃ : 𝔽 r)
+      → ∀ {a} → {A : Set a}
+      → Instruction A b r m
+  srl = Arvis.RV.Instruction.Srl.srl
 \end{code}
 
 \begin{code}
