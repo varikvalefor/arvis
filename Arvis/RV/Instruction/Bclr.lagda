@@ -257,7 +257,7 @@ module bclr {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
   nibarda = {!!}
 
   opf : ℕ → ℕ → ℕ
-  opf *r₂ *r₃ = if bit≡0 *r₂ $ *r₃ ℕ.∸_ $ 2 ℕ.^ *r₃
+  opf *r₂ *r₃ = if bit≡0 *r₂ $ *r₂ ℕ.∸_ $ 2 ℕ.^ *r₃
     where
     bit≡0 = bitn *r₂ *r₃ ≡ᵇ 𝔽.zero
 
