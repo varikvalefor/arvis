@@ -314,7 +314,7 @@ module bclr {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
           𝔽>0 {ℕ.suc n} _ = ℕ.s≤s ℕ.z≤n
           x0' = Rucyca'a.x0 (Skami.rucyca'a sk) $ 𝔽>0 r₁
           D = begin
-            𝔽.fromℕ< (𝔽>0 r₁) ≡⟨ {!!} ⟩
+            𝔽.fromℕ< {0} (𝔽>0 r₁) ≡⟨ {!!} ⟩
             𝔽0 r₁ ≡⟨ 𝔽0-0 d ⟩
             r₁ ∎
             where
