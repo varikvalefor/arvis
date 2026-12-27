@@ -277,7 +277,7 @@ module bclr {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
     b32→4 : b ≡ 32 → nibarda ≡ 4
     b32→4 = {!!}
 
-    d0 : bit ≡ 𝔽.zero → *r₃ ≡ *r₂
+    d0 : bit ≡ 𝔽.zero → 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a $ Instruction.f bclr sk) r₁ ≡ *r₂
     d0 = {!!}
 
     sk' : typeOf sk
