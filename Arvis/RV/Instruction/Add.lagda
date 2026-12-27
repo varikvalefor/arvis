@@ -168,11 +168,6 @@ open import Data.Product
     _×_;
     _,_
   )
-open import Data.Integer
-  as ℤ
-  using (
-    ℤ
-  )
 open import Data.Nat.DivMod
   as ℕ
   using (
