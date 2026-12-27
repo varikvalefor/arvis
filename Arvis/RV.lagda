@@ -258,7 +258,7 @@ import Arvis.RV.Instruction.Jalr
 import Arvis.RV.Instruction.BXX
 import Arvis.RV.Instruction.Add
 import Arvis.RV.Instruction.Sub
-import Arvis.RV.And
+import Arvis.RV.Instruction.And
 import Arvis.RV.Or
 import Arvis.RV.Xor
 import Arvis.RV.Instruction.Sll
@@ -331,7 +331,7 @@ module Instructions where
       → (r₁ r₂ r₃ : 𝔽 r)
       → ∀ {a} → {A : Set a}
       → Instruction A b r m
-  and = Arvis.RV.And.and
+  and = Arvis.RV.Instruction.And.and
 \end{code}
 
 \begin{code}
