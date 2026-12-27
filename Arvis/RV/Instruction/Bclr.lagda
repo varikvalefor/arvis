@@ -287,9 +287,7 @@ module bclr {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
     pc-s = ≡.refl
 
     ¬x0⇒*r₁'! : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-               → ((_≡_ ⍨)
-                   *r₁'!
-                   (ra sk' r₁))
+               → ra sk' r₁ ≡ *r₁'!
     ¬x0⇒*r₁'! N = begin
       𝕍.lookup rx' r₁ ≡⟨ 𝕍P.lookup∘updateAt r₁ _ ⟩
       *r₁' ≡⟨ ¬≡⇒¬≡ᵇ N ▹ cong (λ b → if b (𝕍.lookup rx r₁) *r₁'!) ⟩
