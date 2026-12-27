@@ -414,7 +414,9 @@ module Instructions where
     divu = {!!}
 
   divu = divu.divu
+\end{code}
 
+\begin{code}
   private
     addi-nibarda : ℕ
     addi-nibarda = {!!}
