@@ -880,7 +880,11 @@ module Instructions where
       sk' = Instruction.f lh sk
 
       rpcs : RPc-S 𝕃.[ r₁ ] sk sk'
-      rpcs = {!!}
+      rpcs = record {
+        dr = {!!};
+        dv = {!!};
+        dm = {!!}
+        }
 
       rpcsd : ¬_ $ 𝔽.toℕ r₁ ≡ 0
             → RPc-Sd 𝕃.[ r₁ , {!!} ] sk sk'
