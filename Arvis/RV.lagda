@@ -267,6 +267,7 @@ import Arvis.RV.Instruction.Slli
 import Arvis.RV.Instruction.Srli
 import Arvis.RV.Instruction.Mul
 import Arvis.RV.Instruction.Addi
+import Arvis.RV.Instruction.Auipc
 \end{code}
 
 \begin{code}
@@ -429,91 +430,12 @@ module Instructions where
 \end{code}
 
 \begin{code}
-  auipc-nibarda : ℕ
-  auipc-nibarda = {!!}
-
-  module auipc {b r mx : ℕ}
-               (r₁ : 𝔽 r)
-               (imm : 𝔽 $ i-size b r mx auipc-nibarda) where
-    nibarda : ℕ
-    nibarda = auipc-nibarda
-
-    module f {a} {A : Set a} (sk : Skami b r mx A) where
-      pc+nb : 𝔽 $ ℕ.suc b
-      pc+nb = (𝔽.toℕ (Skami.pc sk) ℕ.+ nibarda) mod _
-
-      rc : Rucyca'a b r
-      rc = Skami.rucyca'a sk
-
-      rx : Vec (𝔽 $ ℕ.suc b) r
-      rx = Rucyca'a.reg rc
-
-      *r₁ : 𝔽 $ ℕ.suc b
-      *r₁ = 𝕍.lookup rx r₁
-
-      pc+i : 𝔽 $ ℕ.suc b
-      pc+i = (𝔽.toℕ (Skami.pc sk) ℕ.+ 𝔽.toℕ imm) mod _
-
-      *r₁' : 𝔽 $ ℕ.suc b
-      *r₁' = if (𝔽.toℕ r₁ ≡ᵇ 0) (𝕍.lookup rx r₁) pc+i
-
-      rx' : Vec (𝔽 $ ℕ.suc b) r
-      rx' = 𝕍.updateAt r₁ (λ _ → *r₁') rx
-
-      rc' : Rucyca'a b r
-      rc' = record rc {reg = rx'; x0 = x0}
-        where
-        x0 = x0-vrici r₁ pc+i rx rx' ≡.refl ˢ Rucyca'a.x0 rc
-
-      f : Skami b r mx A
-      f = record sk {rucyca'a = rc'; pc = pc+nb}
-
-    auipc : ∀ {a} → {A : Set a} → Instruction A b r mx
-    auipc = record {
-      nibarda = nibarda;
-      f = f.f
-      }
-
-    module Veritas {a} {A : Set a} (sk : Skami b r mx A) where
-      open f sk
-
-      b32→4 : ℕ.suc b ≡ 32 → nibarda ≡ 4
-      b32→4 = {!!}
-
-      sk' : Skami b r mx A
-      sk' = Instruction.f auipc sk
-
-      lup : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-          → (let ra = Rucyca'a.reg ∘ Skami.rucyca'a in
-             _≡_
-              (𝔽.toℕ $ 𝕍.lookup (ra sk') r₁)
-              ((_% ℕ.suc b)
-                (𝔽.toℕ (Skami.pc sk) ℕ.+ 𝔽.toℕ imm)))
-      lup N = ≡.trans *r₁'≡mod $ toℕ-fromℕ< _
-        where
-        *r₁'≡mod = N0-d-s r₁ pc+i rx rx' ≡.refl N ▹ cong 𝔽.toℕ
-
-      lup' : (r₄ : 𝔽 r)
-           → ¬_ $ r₄ ≡ r₁
-           → (let ra = Rucyca'a.reg ∘ Skami.rucyca'a in
-              _≡_
-               (𝕍.lookup (ra sk') r₄)
-               (𝕍.lookup (ra sk) r₄))
-      lup' = N0-d-s' r₁ pc+i rx rx' ≡.refl
-
-      rpcs : RPc-S 𝕃.[ r₁ ] sk sk'
-      rpcs = record {
-        dr = λ j N → lup' _ $ N 𝔽.zero;
-        dv = ≡.refl;
-        dm = ≡.refl
-        }
-
-      rpcd : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-           → RPc-Sd 𝕃.[ r₁ , {!!} ] sk sk'
-      rpcd = {!!}
-
-      rpcd0 : ¬_ $ 𝔽.toℕ r₁ ≡ 0 → RPc-Sd 𝕃.[] sk sk'
-      rpcd0 = {!!}
+  auipc : {b r m : ℕ}
+        → (r₁ : 𝔽 r)
+        → (imm : 𝔽 _)
+        → ∀ {a} → {A : Set a}
+        → Instruction A b r m
+  auipc = Arvis.RV.Instruction.Auipc.auipc.auipc
 \end{code}
 
 \begin{code}
