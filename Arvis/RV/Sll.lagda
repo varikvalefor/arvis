@@ -250,7 +250,7 @@ open Instructions
 \end{code}
 
 \begin{code}
-module sll {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
+module _ {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
   nibarda : ℕ
   nibarda = {!!}
 
@@ -284,7 +284,5 @@ module sll {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
 
     rpcs : RPc-S 𝕃.[ r₁ ] sk f
     rpcs = Veritas-S.rpcs sk
-
-sll = sll.sll
 \end{code}
 \end{document}
