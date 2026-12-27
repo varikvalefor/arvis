@@ -272,7 +272,7 @@ module Instructions where
        → (r₁ r₂ : 𝔽 r)
        → ∀ {a} → {A : Set a}
        → Instruction A b r m
-  jalr = Arvis.RV.Instruction.Jalr.jalr.jalr
+  jalr = Arvis.RV.Instruction.Jalr.jalr
 \end{code}
 
 \begin{code}

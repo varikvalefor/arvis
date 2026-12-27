@@ -385,4 +385,8 @@ module jr {b r m : ℕ} (r₁ : 𝔽 r) where
     rpcsd0 : RPc-Sd 𝕃.[] sk sk'
     rpcsd0 = {!!}
 \end{code}
+
+\begin{code}
+jalr = jalr.jalr
+\end{code}
 \end{document}
