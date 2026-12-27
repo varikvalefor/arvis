@@ -307,7 +307,7 @@ module bclr {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
       0≡*r₁' = ≡.trans dl $ ≡.sym $ 𝕍P.lookup∘updateAt r₁ _
         where
         dl :  𝔽.zero ≡ 𝕍.lookup rx r₁
-        dl = ≡.subst (λ i → 𝔽.zero ≡ 𝕍.lookup rx i) D x0'
+        dl = ≡.subst (λ i → 𝔽.zero ≡ ra sk i) D x0'
           where
           𝔽>0 : {n : ℕ} → 𝔽 n → 0 ℕ.< n
           𝔽>0 {0} ()
