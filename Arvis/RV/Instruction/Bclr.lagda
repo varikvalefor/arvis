@@ -366,7 +366,7 @@ module bclr {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
       ... | 𝔽.suc 𝔽.zero | ≡.[ d ] = inj₂ $ rpcsd1 d
 
     d0 : bit ≡ 𝔽.zero → ra sk' r₁ ≡ *r₂
-    d0 = {!!}
+    d0 = λ d → RPc-Sd.dr' (rpcsd0 d) 𝔽.zero ▹ ≡.sym
 
 bclr = bclr.bclr
 \end{code}
