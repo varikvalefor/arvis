@@ -322,7 +322,10 @@ module mv {b r mx : ℕ} (r₁ r₂ : 𝔽 r) where
       }
 
     rpcd : RPc-Sd 𝕃.[ r₁ , 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a sk) r₂ ] sk sk'
-    rpcd = {!!}
+    rpcd = record {
+      rpcs = {!!};
+      dr' = {!!}
+      }
 \end{code}
 
 \begin{code}
