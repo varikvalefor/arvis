@@ -258,7 +258,7 @@ module srl {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
                        _
                        (ℕ._div_
                          (𝔽.toℕ $ ra sk r₂)
-                         (2 ℕ.^_ $ t)
+                         (2 ℕ.^ t)
                          {2^n≢0 $ t}))
           where
           t = 𝔽.toℕ (ra sk r₃) % ℕ.suc b
