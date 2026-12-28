@@ -269,6 +269,7 @@ import Arvis.RV.Instruction.Mul
 import Arvis.RV.Instruction.Addi
 import Arvis.RV.Instruction.Auipc
 import Arvis.RV.Instruction.Bclr
+import Arvis.RV.Instruction.Bset
 import Arvis.RV.Instruction.Bext
 \end{code}
 
@@ -449,129 +450,11 @@ module Instructions where
 \end{code}
 
 \begin{code}
-  module bset {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
-    nibarda : ℕ
-    nibarda = {!!}
-
-    modulus : ℕ
-    modulus = ℕ.suc {!!}
-
-    smj : ℕ → ℕ → ℕ
-    smj x z = x ℕ.+_ $ 2 ℕ.^ (z % modulus)
-
-    opf : ℕ → ℕ → ℕ
-    opf *r₂ *r₃ = if iz (smj *r₂ *r₃) *r₂
-      where
-      iz = bitn *r₂ *r₃ ≡ᵇ 𝔽.zero
-
-    open op1x3 b r m nibarda r₁ r₂ r₃ (inj₂ opf)
-
-    bset : ∀ {a} → {A : Set a} → Instruction A b r m
-    bset = op
-
-    module Veritas {a} {A : Set a} (sk : Skami b r m A) where
-      open f sk
-
-      sk' : Skami b r m A
-      sk' = Instruction.f bset sk
-
-      pc-s : Pc-Selidne nibarda sk sk'
-      pc-s = ≡.refl
-
-      rpcs : RPc-S 𝕃.[ r₁ ] sk sk'
-      rpcs = record {
-        dr = λ _ N → 𝕍P.lookup∘updateAt′ _ _ (N 𝔽.zero) _;
-        dv = ≡.refl;
-        dm = ≡.refl
-        }
-
-      N0-d : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-           → (let ra = Rucyca'a.reg ∘ Skami.rucyca'a in
-              _≡_
-               (𝕍.lookup (ra sk') r₁)
-               ((_mod _)
-                 (opf
-                   (𝔽.toℕ $ 𝕍.lookup (ra sk) r₂)
-                   (𝔽.toℕ $ 𝕍.lookup (ra sk) r₃))))
-      N0-d = N0-d-s _ _ _ _ ≡.refl
-
-      *r₁'≥*r₂ : (𝔽._≥_
-                   (𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a sk') r₁)
-                   (𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a sk) r₂))
-      *r₁'≥*r₂ = {!!}
-
-      private
-        bit : 𝔽 2
-        bit = bitn (𝔽.toℕ *r₂) $ 𝔽.toℕ *r₃
-
-      module _ where
-        open ≡.≡-Reasoning
-
-        private
-          *r₂ℕ : ℕ
-          *r₂ℕ = 𝔽.toℕ *r₂
-          iz : Data.Bool.Bool
-          iz = bitn *r₂ℕ (𝔽.toℕ *r₃) ≡ᵇ 𝔽.zero
-          2^r₃ : ℕ
-          2^r₃ = 2 ℕ.^_ $ 𝔽.toℕ *r₃ % modulus
-
-          iF : _ → 𝔽 $ ℕ.suc b
-          iF d = (_mod _) $ if d (smj *r₂ℕ $ 𝔽.toℕ *r₃) *r₂ℕ
-
-        d0 : bit ≡ 𝔽.zero
-           → (_≡_
-               *r₁'!
-               ((_mod ℕ.suc b)
-                 (ℕ._+_
-                   (𝔽.toℕ *r₂)
-                   (2 ℕ.^_ $ 𝔽.toℕ *r₃ % modulus))))
-        d0 d = begin
-          *r₁'! ≡⟨ ≡.refl ⟩
-          (opf *r₂ℕ $ 𝔽.toℕ *r₃) mod ℕ.suc b ≡⟨ ≡.refl ⟩
-          iF iz ≡⟨ ≡⇒≡ᵇ d ▹ cong iF ⟩
-          (smj *r₂ℕ $ 𝔽.toℕ *r₃) mod ℕ.suc b ≡⟨ ≡.refl ⟩
-          (*r₂ℕ ℕ.+ 2^r₃) mod ℕ.suc b ∎
-
-        d1 : bit ≡ 𝔽.suc 𝔽.zero → *r₁'! ≡ *r₂
-        d1 N = begin
-          *r₁'! ≡⟨ ≡.refl ⟩
-          (opf *r₂ℕ $ 𝔽.toℕ *r₃) mod ℕ.suc b ≡⟨ ≡.refl ⟩
-          iF iz ≡⟨ ¬≡⇒¬≡ᵇ (1⇒¬0 N) ▹ cong iF ⟩
-          (𝔽.toℕ *r₂) mod ℕ.suc b ≡⟨ {!!} ⟩
-          *r₂ ∎
-          where
-          1⇒¬0 : {f : 𝔽 2} → f ≡ 𝔽.suc 𝔽.zero → ¬_ $ f ≡ 𝔽.zero
-          1⇒¬0 {𝔽.zero} ()
-          1⇒¬0 {𝔽.suc _} _ ()
-
-        d0' : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-            → bit ≡ 𝔽.zero
-            → (let ra = Rucyca'a.reg ∘ Skami.rucyca'a in
-               let rai = 𝕍.lookup ∘ ra in
-               _≡_
-               (rai f r₁)
-               ((_mod ℕ.suc b)
-                 (ℕ._+_
-                   (𝔽.toℕ $ rai sk r₂)
-                   (2 ℕ.^_ $ 𝔽.toℕ (rai sk r₃) % modulus))))
-        d0' N = ≡.trans (N0-d N) ∘ d0
-
-        d1' : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-            → bit ≡ 𝔽.suc 𝔽.zero
-            → (let ra = Rucyca'a.reg ∘ Skami.rucyca'a in
-               let rai = λ r i → 𝕍.lookup (ra r) i in
-               rai sk' r₁ ≡ rai sk r₂)
-        d1' N = ≡.trans (N0-d N) ∘ d1
-
-      rpcsd-1 : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-              → bit ≡ 𝔽.suc 𝔽.zero
-              → (let rxra = Rucyca'a.reg ∘ Skami.rucyca'a in
-                 let *r₂ = 𝕍.lookup (rxra sk) r₂ in
-                 RPc-Sd 𝕃.[ r₁ , *r₂ ] sk sk')
-      rpcsd-1 N d = record {
-        rpcs = rpcs;
-        dr' = λ {𝔽.zero → d1' N d ▹ ≡.sym}
-        }
+  bset : {b r m : ℕ}
+       → (r₁ r₂ r₃ : 𝔽 r)
+       → ∀ {a} → {A : Set a}
+       → Instruction A b r m
+  bset = Arvis.RV.Instruction.Bset.bset.bset
 \end{code}
 
 \begin{code}
