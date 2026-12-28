@@ -320,6 +320,9 @@ module mv {b r mx : ℕ} (r₁ r₂ : 𝔽 r) where
       dv = ≡.refl;
       dm = ≡.refl
       }
+
+    rpcd : RPc-Sd 𝕃.[ r₁ , 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a sk) r₂ ] sk sk'
+    rpcd = {!!}
 \end{code}
 
 \begin{code}
