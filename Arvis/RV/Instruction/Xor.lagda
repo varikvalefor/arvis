@@ -396,8 +396,9 @@ module xor {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
       ri' = 𝔽.toℕ ∘₂ ri
       *r₂ = ri' sk r₂
       *r₃ = ri' sk r₃
-      Bf = _⍨ bitn i ∘ 𝔽.toℕ ∘ ri sk
       B = Bf r₂ ≡ᵇ Bf r₃
+        where
+        Bf = _⍨ bitn i ∘ 𝔽.toℕ ∘ ri sk
       open ≡.≡-Reasoning
 
     rpcs : RPc-S 𝕃.[ r₁ ] sk sk'
