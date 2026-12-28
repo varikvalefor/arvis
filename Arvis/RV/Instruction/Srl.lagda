@@ -262,8 +262,8 @@ module srl {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
                _
                (ℕ._div_
                  (𝔽.toℕ $ ra sk r₂)
-                 (2 ℕ.^_ $ 𝔽.toℕ $ ra sk r₃)
-                 {2^n≢0 $ 𝔽.toℕ $ ra sk r₃})))
+                 (2 ℕ.^_ $ 𝔽.toℕ (ra sk r₃) % ℕ.suc b)
+                 {2^n≢0 $ 𝔽.toℕ (ra sk r₃) % ℕ.suc b})))
       d0 = {!!}
 
       rpcsd : RPc-Sd 𝕃.[ r₁ , *r₁-cnino ] sk sk'
