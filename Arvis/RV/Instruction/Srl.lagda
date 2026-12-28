@@ -248,7 +248,8 @@ module srl {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
     rpcs : RPc-S 𝕃.[ r₁ ] sk sk'
     rpcs = Veritas-S.rpcs sk
 
-    d0 : (_≡_
+    d0 : ¬_ $ 𝔽.toℕ r₁ ≡ 0
+       → (_≡_
            (ra sk' r₁)
            ((_mod_ ⍨)
              _
