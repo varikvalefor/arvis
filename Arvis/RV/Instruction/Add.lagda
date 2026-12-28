@@ -311,6 +311,10 @@ module mv {b r mx : ℕ} (r₁ r₂ : 𝔽 r) where
     open op1x3 b r mx nibarda r₁ r₂ (𝔽0 r₁) (inj₁ opf)
     open f sk
 
+    private
+      ra : Skami b r mx A → 𝔽 r → 𝔽 $ ℕ.suc b
+      ra sk r = 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a sk) r
+
     sk' : Skami b r mx A
     sk' = Instruction.f mv sk
 
@@ -321,7 +325,7 @@ module mv {b r mx : ℕ} (r₁ r₂ : 𝔽 r) where
       dm = ≡.refl
       }
 
-    rpcd : RPc-Sd 𝕃.[ r₁ , 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a sk) r₂ ] sk sk'
+    rpcd : RPc-Sd 𝕃.[ r₁ , ra sk r₂ ] sk sk'
     rpcd = record {
       rpcs = drpc;
       dr' = {!!}
