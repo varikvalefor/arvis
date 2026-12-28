@@ -244,6 +244,14 @@ module srl {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
     rpcs : RPc-S 𝕃.[ r₁ ] sk sk'
     rpcs = Veritas-S.rpcs sk
 
+    d0 : (_≡_
+           (𝔽.toℕ $ 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a sk') r₁)
+           (ℕ._div_
+             (𝔽.toℕ $ 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a sk) r₂)
+             (2 ℕ.^_ $ 𝔽.toℕ $ 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a sk) r₃)
+             {2^n≢0 $ 𝔽.toℕ $ 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a sk) r₃}))
+    d0 = {!!}
+
 srl = srl.srl
 \end{code}
 \end{document}
