@@ -262,7 +262,7 @@ module srl {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
                {2^n≢0 $ 𝔽.toℕ $ ra sk r₃})))
     d0 = {!!}
 
-    rpcsd : RPc-Sd 𝕃.[ r₁ , {!!} ] sk sk'
+    rpcsd : ¬_ $ 𝔽.toℕ r₁ ≡ 0 → RPc-Sd 𝕃.[ r₁ , {!!} ] sk sk'
     rpcsd = {!!}
 
 srl = srl.srl
