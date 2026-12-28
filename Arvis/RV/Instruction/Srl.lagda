@@ -254,7 +254,12 @@ module srl {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
     module _ (N : ¬_ $ 𝔽.toℕ r₁ ≡ 0) where
       private
         *r₁-cnino : 𝔽 $ ℕ.suc b
-        *r₁-cnino = {!!}
+        *r₁-cnino = ((_mod_ ⍨)
+                       _
+                       (ℕ._div_
+                         (𝔽.toℕ $ ra sk r₂)
+                         (2 ℕ.^_ $ 𝔽.toℕ (ra sk r₃) % ℕ.suc b)
+                         {2^n≢0 $ 𝔽.toℕ (ra sk r₃) % ℕ.suc b}))
 
       d0 : (_≡_
              (ra sk' r₁)
