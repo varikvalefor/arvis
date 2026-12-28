@@ -249,11 +249,13 @@ module srl {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
     rpcs = Veritas-S.rpcs sk
 
     d0 : (_≡_
-           (𝔽.toℕ $ ra sk' r₁)
-           (ℕ._div_
-             (𝔽.toℕ $ ra sk r₂)
-             (2 ℕ.^_ $ 𝔽.toℕ $ ra sk r₃)
-             {2^n≢0 $ 𝔽.toℕ $ ra sk r₃}))
+           (ra sk' r₁)
+           ((_mod_ ⍨)
+             _
+             (ℕ._div_
+               (𝔽.toℕ $ ra sk r₂)
+               (2 ℕ.^_ $ 𝔽.toℕ $ ra sk r₃)
+               {2^n≢0 $ 𝔽.toℕ $ ra sk r₃})))
     d0 = {!!}
 
 srl = srl.srl
