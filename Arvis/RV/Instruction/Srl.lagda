@@ -249,7 +249,7 @@ module srl {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
     rpcs = Veritas-S.rpcs sk
 
     x0d : (ml : 0 ℕ.< r) → 𝔽.zero ≡ ra sk' (𝔽.fromℕ< ml)
-    x0d = {!!}
+    x0d = op1x3.f.x0 b r m nibarda r₁ r₂ r₃ (inj₂ opf) sk
 
     d0 : ¬_ $ 𝔽.toℕ r₁ ≡ 0
        → (_≡_
