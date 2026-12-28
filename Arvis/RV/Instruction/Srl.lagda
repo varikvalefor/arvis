@@ -264,7 +264,7 @@ module srl {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
 
     rpcsd : ¬_ $ 𝔽.toℕ r₁ ≡ 0 → RPc-Sd 𝕃.[ r₁ , {!!} ] sk sk'
     rpcsd N = record {
-      rpcs = {!!};
+      rpcs = rpcs;
       dr' = {!!}
       }
 
