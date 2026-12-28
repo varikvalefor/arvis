@@ -256,10 +256,16 @@ module bclr {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
   nibarda : ℕ
   nibarda = {!!}
 
+  modulus : ℕ
+  modulus = ℕ.suc {!!}
+
+  vjn : ℕ → ℕ → ℕ
+  vjn x z = x ℕ.∸_ $ 2 ℕ.^ (z % modulus)
+
   opf : ℕ → ℕ → ℕ
-  opf *r₂ *r₃ = if bit≡0 *r₂ $ *r₂ ℕ.∸_ $ 2 ℕ.^ *r₃
+  opf *r₂ *r₃ = if iz *r₂ $ vjn *r₂ *r₃
     where
-    bit≡0 = bitn *r₂ *r₃ ≡ᵇ 𝔽.zero
+    iz = bitn *r₂ *r₃ ≡ᵇ 𝔽.zero
 
   open op1x3 b r m nibarda r₁ r₂ r₃ (inj₂ opf)
 
