@@ -259,6 +259,9 @@ module bclr {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
   modulus : ℕ
   modulus = ℕ.suc {!!}
 
+  -- | .i jinvi le du'u filri'a fa zo'e poi mupli tu'a ke'a
+  -- fa tu'a le su'u zoi zoi. bclr t0, t0, 33 .zoi. mapti
+  -- zoi zoi. bclr t0, t0, 1 .zoi. va'o tu'a la'oi .RV32.
   vjn : ℕ → ℕ → ℕ
   vjn x z = x ℕ.∸_ $ 2 ℕ.^ (z % modulus)
 
