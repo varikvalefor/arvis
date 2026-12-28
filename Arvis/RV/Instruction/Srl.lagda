@@ -238,6 +238,10 @@ module srl {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
   module Veritas {a} {A : Set a} (sk : Skami b r m A) where
     open f sk
 
+    private
+      ra : Skami b r m A → 𝔽 r → 𝔽 $ ℕ.suc b
+      ra sk r = 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a sk) r
+
     sk' : Skami b r m A
     sk' = Instruction.f srl sk
 
@@ -245,11 +249,11 @@ module srl {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
     rpcs = Veritas-S.rpcs sk
 
     d0 : (_≡_
-           (𝔽.toℕ $ 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a sk') r₁)
+           (𝔽.toℕ $ ra sk' r₁)
            (ℕ._div_
-             (𝔽.toℕ $ 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a sk) r₂)
-             (2 ℕ.^_ $ 𝔽.toℕ $ 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a sk) r₃)
-             {2^n≢0 $ 𝔽.toℕ $ 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a sk) r₃}))
+             (𝔽.toℕ $ ra sk r₂)
+             (2 ℕ.^_ $ 𝔽.toℕ $ ra sk r₃)
+             {2^n≢0 $ 𝔽.toℕ $ ra sk r₃}))
     d0 = {!!}
 
 srl = srl.srl
