@@ -269,6 +269,7 @@ import Arvis.RV.Instruction.Mul
 import Arvis.RV.Instruction.Addi
 import Arvis.RV.Instruction.Auipc
 import Arvis.RV.Instruction.Bclr
+import Arvis.RV.Instruction.Bext
 \end{code}
 
 \begin{code}
@@ -440,54 +441,11 @@ module Instructions where
 \end{code}
 
 \begin{code}
-  module bext {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
-    nibarda : ℕ
-    nibarda = {!!}
-
-    opf : ℕ → ℕ → ℕ
-    opf r₂ r₃ = 𝔽.toℕ $ bitn r₂ $ r₃ % ℕ.suc b
-
-    open op1x3 b r m nibarda r₁ r₂ r₃ (inj₂ opf)
-
-    bext : ∀ {a} → {A : Set a} → Instruction A b r m
-    bext = op
-
-    module Veritas {a} {A : Set a} (sk : Skami b r m A) where
-      private
-        ri : Skami b r m A → 𝔽 r → 𝔽 $ ℕ.suc b
-        ri = 𝕍.lookup ∘_ $ Rucyca'a.reg ∘ Skami.rucyca'a
-
-      sk' : typeOf sk
-      sk' = Instruction.f bext sk
-
-      pc-s : Pc-Selidne nibarda sk sk'
-      pc-s = ≡.refl
-
-      rpcs : RPc-S 𝕃.[ r₁ ] sk sk'
-      rpcs = Veritas-S.rpcs sk
-
-      𝔽1⇒0 : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-            → ℕ.suc b ≡ 1
-            → RPc-Sd 𝕃.[ r₁ , 𝔽0 (f.*r₂ sk) ] sk sk'
-      𝔽1⇒0 = {!!}
-
-      *r₁'≡0⊎1 : (zm : ℕ.suc b ℕ.≥ 2)
-               → (let G = λ i → RPc-Sd 𝕃.[ r₁ , i ] sk sk' in
-                  G 𝔽.zero ⊎ G (𝔽.fromℕ< {1} zm))
-      *r₁'≡0⊎1 = {!!}
-
-      *r₁'<2 : ((ℕ._< 2)
-                  (𝔽.toℕ
-                    (ri sk' r₁)))
-      *r₁'<2 with ℕ.suc b ℕ.≥? 2
-      ... | no Nzm = {!!}
-      ... | yes zm = _⊎_.[_,_]′ {!!} {!!} $ *r₁'≡0⊎1 zm
-
-      bext-bitn : ℕ.suc b ℕ.≥ 2
-                → (_≡_
-                    (𝔽.toℕ (ri sk' r₁) mod _)
-                    (bitn (𝔽.toℕ $ ri sk r₂) $ 𝔽.toℕ $ ri sk r₃))
-      bext-bitn = {!!}
+  bext : {b r m : ℕ}
+       → (r₁ r₂ r₃ : 𝔽 r)
+       → ∀ {a} → {A : Set a}
+       → Instruction A b r m
+  bext = Arvis.RV.Instruction.Bext.bext.bext
 \end{code}
 
 \begin{code}
