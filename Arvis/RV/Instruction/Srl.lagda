@@ -251,22 +251,22 @@ module srl {b r m : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
     x0d : (ml : 0 ℕ.< r) → 𝔽.zero ≡ ra sk' (𝔽.fromℕ< ml)
     x0d = op1x3.f.x0 b r m nibarda r₁ r₂ r₃ (inj₂ opf) sk
 
-    d0 : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-       → (_≡_
-           (ra sk' r₁)
-           ((_mod_ ⍨)
-             _
-             (ℕ._div_
-               (𝔽.toℕ $ ra sk r₂)
-               (2 ℕ.^_ $ 𝔽.toℕ $ ra sk r₃)
-               {2^n≢0 $ 𝔽.toℕ $ ra sk r₃})))
-    d0 = {!!}
+    module _ (N : ¬_ $ 𝔽.toℕ r₁ ≡ 0) where
+      d0 : (_≡_
+             (ra sk' r₁)
+             ((_mod_ ⍨)
+               _
+               (ℕ._div_
+                 (𝔽.toℕ $ ra sk r₂)
+                 (2 ℕ.^_ $ 𝔽.toℕ $ ra sk r₃)
+                 {2^n≢0 $ 𝔽.toℕ $ ra sk r₃})))
+      d0 = {!!}
 
-    rpcsd : ¬_ $ 𝔽.toℕ r₁ ≡ 0 → RPc-Sd 𝕃.[ r₁ , {!!} ] sk sk'
-    rpcsd N = record {
-      rpcs = rpcs;
-      dr' = {!!}
-      }
+      rpcsd : RPc-Sd 𝕃.[ r₁ , {!!} ] sk sk'
+      rpcsd = record {
+        rpcs = rpcs;
+        dr' = {!!}
+        }
 
 srl = srl.srl
 \end{code}
