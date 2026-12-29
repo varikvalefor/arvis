@@ -129,7 +129,6 @@ open import Data.Nat
 open import Data.Sum
   as _⊎_
   using (
-    inj₁;
     inj₂;
     _⊎_
   )
