@@ -112,15 +112,6 @@
 {-# OPTIONS --allow-unsolved-metas #-}
 
 module Arvis.RV.Instruction.Mul where
-open import Level
-  using (
-    _⊔_;
-    Level
-  )
-  renaming (
-    suc to lsuc;
-    zero to 0ₗ
-  )
 open import Data.Fin
   as 𝔽
   using (
