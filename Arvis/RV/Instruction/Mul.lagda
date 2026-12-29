@@ -156,11 +156,6 @@ open import Data.List
   using (
     List
   )
-open import Data.Unit
-  using (
-    tt;
-    ⊤
-  )
 open import Data.Empty
   as ⊥
   using (
