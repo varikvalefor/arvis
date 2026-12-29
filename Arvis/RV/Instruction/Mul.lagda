@@ -274,10 +274,9 @@ module mul {b r mx : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
       open ≡.≡-Reasoning
 
     dun : ¬_ $ 𝔽.toℕ r₁ ≡ 0
-        → let rx = Rucyca'a.reg ∘ Skami.rucyca'a in
-          let l = 𝔽.toℕ ∘ ra sk in
+        → let l = 𝔽.toℕ ∘ ra sk in
           (_≡_
-            (𝕍.lookup (rx $ Instruction.f mul sk) r₁)
+            (ra (Instruction.f mul sk) r₁)
              ((l r₂ ℕ.* l r₃) mod ℕ.suc b))
     dun = N0-d-s _ _ _ _ ≡.refl
 \end{code}
