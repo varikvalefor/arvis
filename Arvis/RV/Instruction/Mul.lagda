@@ -255,6 +255,10 @@ module mul {b r mx : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
   module Veritas {a} {A : Set a} (sk : Skami b r mx A) where
     open f sk
 
+    private
+      ra : Skami b r mx A → 𝔽 r → 𝔽 $ ℕ.suc b
+      ra sk r = 𝕍.lookup (Rucyca'a.reg $ Skami.rucyca'a sk) r
+
     dun⁻¹ : (r₄ : 𝔽 r)
           → ¬_ $ r₄ ≡ r₁
           → (let rrc = Rucyca'a.reg ∘ Skami.rucyca'a in
@@ -271,7 +275,7 @@ module mul {b r mx : ℕ} (r₁ r₂ r₃ : 𝔽 r) where
 
     dun : ¬_ $ 𝔽.toℕ r₁ ≡ 0
         → let rx = Rucyca'a.reg ∘ Skami.rucyca'a in
-          let l = 𝔽.toℕ ∘ 𝕍.lookup (rx sk) in
+          let l = 𝔽.toℕ ∘ ra sk in
           (_≡_
             (𝕍.lookup (rx $ Instruction.f mul sk) r₁)
              ((l r₂ ℕ.* l r₃) mod ℕ.suc b))
