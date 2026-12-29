@@ -156,11 +156,6 @@ open import Data.List
   using (
     List
   )
-open import Data.Empty
-  as ⊥
-  using (
-    ⊥-elim
-  )
 open import Data.Product
   as Σ
   using (
